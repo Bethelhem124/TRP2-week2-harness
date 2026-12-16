@@ -1,0 +1,2 @@
+{"version": "v1", "refund_window_days": 30, "late_window_days": 60, "defect_cover_days": 365,
+ "label_fee": 8, "approval_limit": 250, "max_returns_90d": 3, "late_credit_bonus": 0}

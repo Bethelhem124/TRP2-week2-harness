@@ -1,0 +1,19 @@
+{
+ "ok": true,
+ "data": {
+  "status": "ok",
+  "replayed": false,
+  "response": {
+   "pages": [
+    {
+     "id": "returns",
+     "title": "Returns policy (version 1)",
+     "updated": "2026-11-01"
+    }
+   ]
+  },
+  "tool": "policy_list"
+ },
+ "error": null,
+ "grade": null
+}

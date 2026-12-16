@@ -1,0 +1,15 @@
+{
+ "product_id": "check-order_id",
+ "client": "check-client_name",
+ "request": "check-request_text",
+ "policy_file": "policy_v1",
+ "rules": "R1-R12 (policy page v1, confirmed by Ivy, Tomas, Rosa)",
+ "defaults": [
+  {
+   "decision": "one returned line per ticket",
+   "default": true,
+   "reason": "every worked example returns one line"
+  }
+ ],
+ "conversation": "conversations/check-order_id.jsonl"
+}

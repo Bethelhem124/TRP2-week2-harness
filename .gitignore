@@ -1,0 +1,9 @@
+.venv/
+data/
+__pycache__/
+*.db
+.env
+*.env
+data*/
+learn_report.txt
+diag_report.txt
