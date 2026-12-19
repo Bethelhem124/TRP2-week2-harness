@@ -1,0 +1,3 @@
+{"product_id": "larkspur-order-1", "stage": "discovery", "harness": "harness", "model": "none", "tokens": 0, "cost_usd": 0.0, "seconds": 30.37, "outcome": "ok", "commit": "9dacf4c24a041e92d0e4430cc568387f157e4c15", "questions": 20}
+{"product_id": "larkspur-order-1", "stage": "plan", "harness": "harness", "model": "none", "tokens": 0, "cost_usd": 0.0, "seconds": 0.0, "outcome": "ok", "commit": "9dacf4c24a041e92d0e4430cc568387f157e4c15"}
+{"product_id": "larkspur-order-1", "stage": "evaluate", "harness": "pytest", "model": "none", "tokens": 0, "cost_usd": 0.0, "seconds": 0.88, "outcome": "pass", "commit": "9dacf4c24a041e92d0e4430cc568387f157e4c15", "checks": "28 passed in 0.18s"}

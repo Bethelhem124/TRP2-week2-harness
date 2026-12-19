@@ -2,3 +2,7 @@
 {"product_id": "halden-order-1", "stage": "plan", "harness": "harness", "model": "none", "tokens": 0, "cost_usd": 0.0, "seconds": 0.0, "outcome": "ok", "commit": "0000000"}
 {"product_id": "halden-order-1", "stage": "evaluate", "harness": "pytest", "model": "none", "tokens": 0, "cost_usd": 0.0, "seconds": 0.52, "outcome": "pass", "commit": "0000000", "checks": "15 passed in 0.02s"}
 {"product_id": "halden-order-1", "stage": "evaluate", "harness": "pytest", "model": "none", "tokens": 0, "cost_usd": 0.0, "seconds": 0.67, "outcome": "pass", "commit": "0000000", "checks": "15 passed in 0.02s", "change": "halden-change-1"}
+{"product_id": "halden-order-1", "stage": "discovery", "harness": "harness", "model": "none", "tokens": 0, "cost_usd": 0.0, "seconds": 14.4, "outcome": "ok", "commit": "9dacf4c24a041e92d0e4430cc568387f157e4c15", "questions": 26}
+{"product_id": "halden-order-1", "stage": "plan", "harness": "harness", "model": "none", "tokens": 0, "cost_usd": 0.0, "seconds": 0.0, "outcome": "ok", "commit": "9dacf4c24a041e92d0e4430cc568387f157e4c15"}
+{"product_id": "halden-order-1", "stage": "evaluate", "harness": "pytest", "model": "none", "tokens": 0, "cost_usd": 0.0, "seconds": 0.84, "outcome": "pass", "commit": "9dacf4c24a041e92d0e4430cc568387f157e4c15", "checks": "28 passed in 0.18s"}
+{"product_id": "halden-order-1", "stage": "evaluate", "harness": "pytest", "model": "none", "tokens": 0, "cost_usd": 0.0, "seconds": 0.87, "outcome": "pass", "commit": "9dacf4c24a041e92d0e4430cc568387f157e4c15", "checks": "28 passed in 0.17s", "change": "halden-change-1"}

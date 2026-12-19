@@ -82,6 +82,9 @@ async def handle_item(item: dict) -> dict:
         if not product_id:
             return {"ok": False, "reason": "unknown run"}
         lv = c.live(product_id)
+        if str(lv["policy"]).startswith("larkspur"):
+            c.log("larkspur_webhook", item=item)
+            return {"ok": True, "recorded": True}
         w = app.world_client(product_id, lv["world"])
         from refund_desk.policy import load_policy
         res = await app.handle_event(w, product_id, lv["version"], load_policy(lv["policy"]), env)
@@ -134,6 +137,11 @@ async def main():
     relay = MCPClient(RELAY_URL, key, timeout=40)
     tools = [t["name"] for t in await relay.list_tools()]
     print(f"connected to {RELAY_URL}; relay tools: {tools}", flush=True)
+    # resume orders a crash or a restart interrupted (newer than 6 hours, not yet live)
+    for (oid,) in c.q("SELECT order_id FROM orders WHERE state NOT IN ('live') AND created > ?", (time.time() - 6 * 3600,)):
+        print(f"resuming order {oid}", flush=True)
+        c.log("order_resume", order_id=oid)
+        start_background(oid)
     await asyncio.gather(*(poller(relay, n) for n in range(POLLERS)))
 
 

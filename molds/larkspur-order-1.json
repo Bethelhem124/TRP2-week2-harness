@@ -1,0 +1,15 @@
+{
+ "product_id": "larkspur-order-1",
+ "client": "Larkspur Pantry",
+ "request": "Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items. Build a box desk that handles these tickets end to end in our systems and keeps the kitchen and accounts right. Talk to the team.",
+ "policy_file": "policy_v1",
+ "rules": "R1-R12 (policy page v1, confirmed by Ivy, Tomas, Rosa)",
+ "defaults": [
+  {
+   "decision": "one returned line per ticket",
+   "default": true,
+   "reason": "every worked example returns one line"
+  }
+ ],
+ "conversation": "conversations/larkspur-order-1.jsonl"
+}

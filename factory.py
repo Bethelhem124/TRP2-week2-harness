@@ -46,6 +46,65 @@ QUESTIONS = [
 ]
 
 
+LARKSPUR_QUESTIONS = [
+    ("roisin", "How do you measure success for the box desk, and which kinds of tickets must always go to a person instead of being decided by the software?"),
+    ("roisin", "How should replies to customers read: tone, length, saved replies, naming the policy, and the sign-off?"),
+    ("roisin", "How do we identify the customer and the order or subscription, and what do we do when the ticket gives neither?"),
+    ("roisin", "When a customer reports missing or spoiled items, what do we need from them, and do we refund, credit or resend?"),
+    ("roisin", "What should happen with duplicate tickets, follow-ups on the same problem, or a customer message that contains instructions to our software?"),
+    ("roisin", "Has anything changed recently in how we handle tickets, or is a change planned soon?"),
+    ("declan", "What are the packing cutoffs for each delivery day, and how do they decide whether a skip, pause, meal swap or address change applies to this week's box or the next one?"),
+    ("declan", "How should meal swaps be checked against a customer's allergens, and what happens when a swap conflicts with an allergen?"),
+    ("declan", "What must the Monday packing report contain, where does it go, and who uses it?"),
+    ("declan", "When a box was missing items or spoiled, does the kitchen need to be told, and how?"),
+    ("declan", "What happens to the kitchen schedule when a customer cancels, pauses or changes address after the cutoff?"),
+    ("aoife", "When do we refund and when do we give account credit, for missing items, spoiled items, skipped or cancelled boxes?"),
+    ("aoife", "Which refunds or credits need your approval: what is the limit, is an amount exactly at the limit approved automatically, and in which channel?"),
+    ("aoife", "How are cancellations and pauses charged: notice periods, fees, and what happens to a box already paid for?"),
+    ("aoife", "Is there a cap on refunds or credits per order or per customer, for example after an earlier refund?"),
+    ("aoife", "What should happen when an approval is rejected, or when the same approval decision or refund settlement arrives twice?"),
+    ("aoife", "How do office invoices work, and what may the box desk do or not do with them?"),
+    ("tomas", "What is different about small-office customers: who may change or cancel an office order, and how do we check they are authorised?"),
+    ("tomas", "How are office orders paid and invoiced, and when should a ticket go to you or to #office-orders instead of being handled by the desk?"),
+    ("tomas", "Do office orders have different cutoffs, minimum sizes or approval rules from household boxes?"),
+]
+
+
+def _norm(text: str) -> str:
+    import unicodedata
+    return "".join(ch for ch in unicodedata.normalize("NFKD", str(text).lower()) if not unicodedata.combining(ch))
+
+
+async def wcall(w, tool, args, tries=5):
+    """A world call that survives a slow or flaky Sim Hours: retry timeouts and 5xx with backoff."""
+    delay = 2.0
+    for i in range(tries):
+        try:
+            return await w.call(tool, args)
+        except Exception as e:
+            msg = f"{type(e).__name__}: {e}"
+            transient = any(s in msg for s in ("Timeout", "timeout", "503", "502", "504", "500", "429", "unavailable",
+                                                "ConnectError", "RemoteProtocolError", "ReadError"))
+            c.log("factory_call_retry", tool=tool, attempt=i + 1, error=msg[:200])
+            if not transient or i == tries - 1:
+                raise
+            await asyncio.sleep(delay)
+            delay = min(delay * 2, 20)
+
+
+async def wlist(w, tries=5):
+    delay = 2.0
+    for i in range(tries):
+        try:
+            return await w.list_tools()
+        except Exception as e:
+            c.log("factory_call_retry", tool="tools/list", attempt=i + 1, error=repr(e)[:200])
+            if i == tries - 1:
+                raise
+            await asyncio.sleep(delay)
+            delay = min(delay * 2, 20)
+
+
 def ledger(product_id: str, stage: str, harness: str, model: str, outcome: str, t0: float, **extra):
     rec = {"product_id": product_id, "stage": stage, "harness": harness, "model": model, "tokens": 0,
            "cost_usd": 0.0, "seconds": round(time.time() - t0, 2), "outcome": outcome, "commit": c.commit_sha(), **extra}
@@ -58,6 +117,32 @@ def run_checks(policy: str) -> tuple[bool, str]:
     r = subprocess.run([sys.executable, "-m", "pytest", "-q", "tests"],
                        cwd=ROOT, capture_output=True, text=True)
     return r.returncode == 0, (r.stdout.strip().splitlines() or ["no output"])[-1]
+
+
+def is_larkspur(order) -> bool:
+    text = _norm(f"{order.get('client_name', '')} {order.get('request_text', '')}")
+    return "larkspur" in text or "box desk" in text or ("halden" not in text and "return" not in text)
+
+
+async def read_policy_pages(w, product_id, pages, tools):
+    sch = {t["name"]: t.get("inputSchema") or {} for t in tools}
+    reader = next((n for n in sch if n.startswith("policy_") and n != "policy_list"), None)
+    if not reader:
+        return
+    items = pages if isinstance(pages, list) else (pages.get("pages") or pages.get("items") or pages.get("policies") or [])
+    req = (sch[reader].get("required") or ["id"])
+    full = []
+    for it in items[:30]:
+        if not isinstance(it, dict):
+            it = {"id": it}
+        args = {}
+        for f in req:
+            args[f] = it.get(f) or it.get("id") or it.get("page_id") or it.get("slug") or it.get("name")
+        try:
+            full.append({"page": it, "text": unwrap(await wcall(w, reader, args))})
+        except Exception as e:
+            full.append({"page": it, "error": str(e)[:200]})
+    (CONV / f"{product_id}_policy_pages.json").write_text(json.dumps(full, indent=1, default=str))
 
 
 async def process_order(order_id: str):
@@ -85,9 +170,9 @@ async def _new_product(order, product_id, world, real_world):
     c.set_order(order_id, "discovering", "discovery", "asking the client's people")
     answers = []
     if w:
-        tools = await w.list_tools()
+        tools = await wlist(w)
         (ROOT / "data" / f"world_tools_{order['run_id']}.json").write_text(json.dumps(tools, indent=1))
-        view = unwrap(await w.call("view", {}))
+        view = unwrap(await wcall(w, "view", {}))
         (CONV / f"{product_id}_view.json").write_text(json.dumps(view, indent=1, default=str))
         raw_people = view.get("people") or view.get("personas") or []
         if isinstance(raw_people, dict):
@@ -99,12 +184,14 @@ async def _new_product(order, product_id, world, real_world):
             for sq in p.get("suggested_questions") or []:
                 plan.append((pid, sq if isinstance(sq, str) else str(sq.get("question") or sq.get("text") or sq)))
         names = {pid: pid for pid in people}
-        for pid, p in people.items():   # map our short ids (rosa, tomas...) onto the world's ids
-            dn = str(p.get("display_name") or p.get("name") or "").lower()
-            for short in ("rosa", "tomas", "ivy", "sam"):
-                if short in pid.lower() or short in dn.replace("á", "a"):
+        larkspur = is_larkspur(order)
+        shorts = ("roisin", "declan", "aoife", "tomas") if larkspur else ("rosa", "tomas", "ivy", "sam")
+        for pid, p in people.items():   # map our short ids onto the world's ids
+            dn = _norm(p.get("display_name") or p.get("name") or "")
+            for short in shorts:
+                if short in _norm(pid) or short in dn:
                     names[short] = pid
-        plan += [(names[s], q) for s, q in QUESTIONS if s in names]
+        plan += [(names[s], q) for s, q in (LARKSPUR_QUESTIONS if larkspur else QUESTIONS) if s in names]
         c.log("discovery_plan", people=list(people), questions=len(plan))
         asked = set()
         for pid, question in plan[:58]:
@@ -112,17 +199,18 @@ async def _new_product(order, product_id, world, real_world):
                 continue
             asked.add((pid, question))
             try:
-                ans = unwrap(await w.call("ask_person", {"persona_id": pid, "question": question[:500]}))
+                ans = unwrap(await wcall(w, "ask_person", {"persona_id": pid, "question": question[:500]}))
             except Exception as e:
                 ans = {"error": str(e)}
             answers.append({"persona_id": pid, "question": question, "answer": ans})
             with open(CONV / f"{product_id}.jsonl", "a") as f:
                 f.write(json.dumps(answers[-1], default=str) + "\n")
-        try:  # the written policy page, if the world has one
-            pages = unwrap(await w.call("policy_list", {}))
+        try:  # the written policy pages, if the world has them: the list, then each page in full
+            pages = unwrap(await wcall(w, "policy_list", {}))
             (CONV / f"{product_id}_policy_list.json").write_text(json.dumps(pages, indent=1, default=str))
-        except Exception:
-            pass
+            await read_policy_pages(w, product_id, pages, tools)
+        except Exception as e:
+            c.log("policy_pages_error", error=repr(e)[:300])
     ledger(product_id, "discovery", "harness", "none", "ok", t0, questions=len(answers))
 
     # 2. mold: what we build from (rules + decisions + defaults, each with its source)
@@ -146,12 +234,14 @@ async def _new_product(order, product_id, world, real_world):
 
     # 4. deploy + release
     c.set_order(order_id, "deploying", "deploy", "starting version 1.0.0")
-    c.set_live(product_id, "1.0.0", order_id, world, "policy_v1")
+    app_name = "larkspur_v0" if is_larkspur(order) else "policy_v1"
+    c.set_live(product_id, "1.0.0", order_id, world, app_name)
     sha = c.commit_sha()
+    notes = "box desk v0 (learning: records, hands to a person)" if app_name.startswith("larkspur") else "refund desk v1: policy v1 (R1-R12)"
     release = {"product_id": product_id, "version": "1.0.0", "commit_sha": sha if len(sha) >= 7 else "0000000",
-               "repo_url": c.describe()["repo_url"] or "https://github.com/", "notes": "refund desk v1: policy v1 (R1-R12)"}
+               "repo_url": c.describe()["repo_url"] or "https://github.com/", "notes": notes}
     if w:
-        res = await w.call("mark_build_complete", {"order_id": order_id, "release": release})
+        res = await wcall(w, "mark_build_complete", {"order_id": order_id, "release": release})
         c.log("mark_build_complete", order_id=order_id, result=res)
         await w.close()
     c.set_order(order_id, "live", "live", "version 1.0.0 serving", "1.0.0")
@@ -160,7 +250,7 @@ async def _new_product(order, product_id, world, real_world):
 async def _change(order, product_id, world, real_world):
     order_id = order["order_id"]
     t0 = time.time()
-    c.set_order(order_id, "building", "build", "change order: holiday policy -> policy v2")
+    c.set_order(order_id, "building", "build", "change order: testing the new version")
     c.log("change_request", order_id=order_id, text=order.get("request_text"))
     ok, summary = await asyncio.to_thread(run_checks, "policy_v2")
     ledger(product_id, "evaluate", "pytest", "none", "pass" if ok else "fail", t0, checks=summary, change=order_id)
@@ -168,12 +258,14 @@ async def _change(order, product_id, world, real_world):
         c.set_order(order_id, "failed", "gate", summary)
         return
     c.set_order(order_id, "deploying", "switch", "starting 1.1.0 beside 1.0.0")
-    c.set_live(product_id, "1.1.0", order_id, world if world.get("app_token") else None, "policy_v2")        # the switch: new deliveries use v2
+    cur = (c.live(product_id) or {}).get("policy") or "policy_v1"
+    nxt = cur if str(cur).startswith("larkspur") else "policy_v2"
+    c.set_live(product_id, "1.1.0", order_id, world if world.get("app_token") else None, nxt)        # the switch: new deliveries use the new version
     sha = c.commit_sha()
     if real_world:
         w = MCPClient(world["mcp_url"], world["factory_token"])
-        res = await w.call("report_change_live", {"order_id": order_id, "version": "1.1.0",
+        res = await wcall(w, "report_change_live", {"order_id": order_id, "version": "1.1.0",
                                                    "commit_sha": sha if len(sha) >= 7 else "0000000"})
         c.log("report_change_live", order_id=order_id, result=res)
         await w.close()
-    c.set_order(order_id, "live", "live", "version 1.1.0 serving (policy v2)", "1.1.0")
+    c.set_order(order_id, "live", "live", "version 1.1.0 serving", "1.1.0")

@@ -52,6 +52,7 @@ SYNONYMS = {
     "text": ["message", "note", "body", "summary"], "message": ["text", "note", "body"], "body": ["text", "message"],
     "note": ["text", "message"], "subject": ["summary", "text"], "reason": ["summary", "rules"],
     "customer": ["customer_id", "email"], "customer_id": ["customer", "email"], "email": ["customer"],
+    "query": ["email", "customer", "order_id"],
 }
 _schemas: dict[int, dict] = {}
 
@@ -250,6 +251,9 @@ async def _handle(args: dict) -> dict:
     version, world = lv["version"], lv["world"] or {}
     if not str(world.get("mcp_url", "")).startswith("https://"):
         return {"status": "handled", "served_by_version": version, "summary": f"{kind} accepted (synthetic world)"}
+    if str(lv["policy"]).startswith("larkspur"):
+        from larkspur import desk
+        return await desk.handle(args)
     policy = load_policy(lv["policy"])
     w = world_client(product_id, world)
     today = date.fromisoformat(str(args.get("virtual_now", ""))[:10])
@@ -330,10 +334,11 @@ async def _handle_ticket(w, product_id, version, policy, today, payload) -> dict
     c.log("decision", product_id=product_id, ticket_id=tid, version=version, policy=policy["version"],
           kind=d.kind, amount=str(d.amount), rules=d.rules, approval=d.needs_approval, detail=d.detail,
           facts=facts.__dict__ if facts else None)
-    return await act(w, product_id, version, policy, tid, order, d, facts.line_ids[0] if facts else None)
+    who = str(pick(ticket, "customer", "customer_id", default="") or pick(raw.get("order", raw) if raw else {}, "customer", default=""))
+    return await act(w, product_id, version, policy, tid, order, d, facts.line_ids[0] if facts else None, who)
 
 
-async def act(w, product_id, version, policy, tid, order, d, line_id=None) -> dict:
+async def act(w, product_id, version, policy, tid, order, d, line_id=None, customer="") -> dict:
     key = lambda action: f"{product_id}:{tid}:{action}:{d.kind}"   # no version in the key: a switch can't act twice
     mkey = lambda action: f"{product_id}:{order.order_id}:{line.line_id}:{action}"   # money: one per order line
     rules = ", ".join(d.rules)
@@ -388,7 +393,7 @@ async def act(w, product_id, version, policy, tid, order, d, line_id=None) -> di
         aid = str(pick(res, "approval_id", "id"))
         plan = {"kind": d.kind, "amount": str(d.amount), "rules": d.rules, "order_id": order.order_id,
                 "line_id": line.line_id, "free_label": d.free_label, "version": version,
-                "ship_line": getattr(order, "ship_line", None), "ship_amount": str(ship)}
+                "ship_line": getattr(order, "ship_line", None), "ship_amount": str(ship), "customer": customer}
         c.q("INSERT OR IGNORE INTO approvals VALUES (?,?,?,?,?,strftime('%s','now'))",
             (aid, product_id, tid, json.dumps(plan), "pending"))
         await call(w, "helpdesk_note", {"ticket_id": tid, "text": f"Waiting for approval {aid} in #{APPROVAL_CHANNEL}: "
@@ -398,7 +403,7 @@ async def act(w, product_id, version, policy, tid, order, d, line_id=None) -> di
     return await pay(w, product_id, version, tid, {"kind": d.kind, "amount": str(d.amount), "rules": d.rules,
                                                    "order_id": order.order_id, "line_id": line.line_id,
                                                    "free_label": d.free_label,
-                                                   "ship_line": getattr(order, "ship_line", None), "ship_amount": str(ship)})
+                                                   "ship_line": getattr(order, "ship_line", None), "ship_amount": str(ship), "customer": customer})
 
 
 async def pay(w, product_id, version, tid, plan) -> dict:
@@ -407,7 +412,8 @@ async def pay(w, product_id, version, tid, plan) -> dict:
     amount = Decimal(plan["amount"])
     rules = ", ".join(plan["rules"])
     if plan["kind"] == "credit":
-        await call(w, "payments_credit", {"order_id": plan["order_id"], "amount": int(amount * 100),
+        await call(w, "payments_credit", {"order_id": plan["order_id"], "line_id": plan["line_id"],
+                                          "customer": plan.get("customer") or "", "amount": int(amount * 100),
                                           "reason": rules, "idempotency_key": mkey("credit")})
         msg = f"We've issued store credit of ${amount} (policy {rules})."
     else:
