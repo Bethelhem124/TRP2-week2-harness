@@ -20,7 +20,7 @@ import traceback
 
 import contract as c
 import factory
-from mcpclient import MCPClient
+from mcpclient import MCPClient, backoff
 from refund_desk import app
 
 BASE = os.environ.get("SIMHOURS_URL", "https://simhours.10academy.org").rstrip("/")
@@ -84,7 +84,10 @@ async def handle_item(item: dict) -> dict:
         lv = c.live(product_id)
         if str(lv["policy"]).startswith("larkspur"):
             c.log("larkspur_webhook", item=item)
-            return {"ok": True, "recorded": True}
+            from larkspur import desk
+            w = app.world_client(product_id, lv["world"])
+            res = await desk.handle_event(w, product_id, lv["version"], env)
+            return {"ok": True, **res}
         w = app.world_client(product_id, lv["world"])
         from refund_desk.policy import load_policy
         res = await app.handle_event(w, product_id, lv["version"], load_policy(lv["policy"]), env)
@@ -104,10 +107,12 @@ async def handle_item(item: dict) -> dict:
 
 
 async def poller(relay: MCPClient, n: int):
+    fails = 0
     while True:
         try:
             got = await relay.call("endpoint_inbox_next", {"wait_s": 20})
             item = got.get("item") if isinstance(got, dict) else None
+            fails = 0
             if not item:
                 continue
             mid = item.get("message_id")
@@ -115,8 +120,10 @@ async def poller(relay: MCPClient, n: int):
             await relay.call("endpoint_inbox_ack", {"message_id": mid})
             asyncio.get_running_loop().create_task(answer(relay, mid, item))
         except Exception as e:
-            c.log("relay_error", poller=n, error=repr(e)[:500])
-            await asyncio.sleep(2)
+            fails += 1
+            wait = backoff(fails, e)                 # 1, 2, 4, 8 ... 30 s with a little randomness, or Retry-After
+            c.log("relay_error", poller=n, error=repr(e)[:500], wait_s=round(wait, 1))
+            await asyncio.sleep(wait)
 
 
 async def answer(relay: MCPClient, mid: str, item: dict):

@@ -17,7 +17,7 @@ from datetime import date, datetime
 from decimal import Decimal
 
 import contract as c
-from mcpclient import MCPClient, MCPError
+from mcpclient import MCPClient, MCPError, backoff, run_is_over
 from refund_desk.policy import Line, Order, ReturnFacts, decide, load_policy, money
 
 APPROVAL_CHANNEL = "refund-approvals"
@@ -58,15 +58,21 @@ _schemas: dict[int, dict] = {}
 
 
 async def schema(w: MCPClient) -> dict:
-    if id(w) not in _schemas:
+    """The world's tool list, read once per client (kept on the client itself, so a new client never sees an old list)."""
+    cached = getattr(w, "_tool_schemas", None)
+    if cached is None:
         try:
             tools = await w.list_tools()
-            _schemas[id(w)] = {t["name"]: t.get("inputSchema") or {} for t in tools}
-            c.log("world_tools", tools=sorted(_schemas[id(w)]))
+            cached = {t["name"]: t.get("inputSchema") or {} for t in tools}
+            c.log("world_tools", tools=sorted(cached))
         except Exception as e:
             c.log("world_tools_error", error=repr(e)[:300])
-            _schemas[id(w)] = {}
-    return _schemas[id(w)]
+            cached = {}
+        try:
+            w._tool_schemas = cached
+        except Exception:
+            pass
+    return cached
 
 
 def adapt(tools: dict, tool: str, args: dict):
@@ -102,7 +108,6 @@ async def call(w: MCPClient, tool: str, args: dict, tries: int = 5):
         if tool in OPTIONAL:
             return None
         raise MCPError(f"{tool}: world has no such tool")
-    delay = 1.0
     for i in range(tries):
         try:
             res = unwrap(await w.call(name, real_args))
@@ -116,14 +121,18 @@ async def call(w: MCPClient, tool: str, args: dict, tries: int = 5):
             transient = e.status in (429, 500, 502, 503, 504) or any(
                 s in msg.lower() for s in ("503", "unavailable", "timeout", "temporarily", "try again"))
             c.log("world_call", tool=name, args=real_args, ok=False, error=msg[:300], attempt=i + 1)
+            if run_is_over(e):
+                c.log("run_over", tool=name, error=msg[:200])
+                raise
             if not transient or i == tries - 1:
                 raise
+            await asyncio.sleep(backoff(i + 1, e))
+            continue
         except Exception as e:  # network errors
             c.log("world_call", tool=name, args=real_args, ok=False, error=repr(e)[:300], attempt=i + 1)
             if i == tries - 1:
                 raise
-        await asyncio.sleep(delay)
-        delay = min(delay * 2, 8)
+            await asyncio.sleep(backoff(i + 1, e))
 
 
 # ---------------- reading the world's records ----------------

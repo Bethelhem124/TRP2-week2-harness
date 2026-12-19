@@ -14,7 +14,7 @@ from pathlib import Path
 
 import contract as c
 from refund_desk.app import unwrap
-from mcpclient import MCPClient
+from mcpclient import MCPClient, backoff, run_is_over
 
 ROOT = Path(__file__).parent
 CONV = ROOT / "conversations"; CONV.mkdir(exist_ok=True)
@@ -76,8 +76,7 @@ def _norm(text: str) -> str:
 
 
 async def wcall(w, tool, args, tries=5):
-    """A world call that survives a slow or flaky Sim Hours: retry timeouts and 5xx with backoff."""
-    delay = 2.0
+    """A world call that survives a slow or flaky Sim Hours: retry timeouts and 5xx with growing waits."""
     for i in range(tries):
         try:
             return await w.call(tool, args)
@@ -86,23 +85,20 @@ async def wcall(w, tool, args, tries=5):
             transient = any(s in msg for s in ("Timeout", "timeout", "503", "502", "504", "500", "429", "unavailable",
                                                 "ConnectError", "RemoteProtocolError", "ReadError"))
             c.log("factory_call_retry", tool=tool, attempt=i + 1, error=msg[:200])
-            if not transient or i == tries - 1:
+            if run_is_over(e) or not transient or i == tries - 1:
                 raise
-            await asyncio.sleep(delay)
-            delay = min(delay * 2, 20)
+            await asyncio.sleep(backoff(i + 1, e))
 
 
 async def wlist(w, tries=5):
-    delay = 2.0
     for i in range(tries):
         try:
             return await w.list_tools()
         except Exception as e:
             c.log("factory_call_retry", tool="tools/list", attempt=i + 1, error=repr(e)[:200])
-            if i == tries - 1:
+            if run_is_over(e) or i == tries - 1:
                 raise
-            await asyncio.sleep(delay)
-            delay = min(delay * 2, 20)
+            await asyncio.sleep(backoff(i + 1, e))
 
 
 def ledger(product_id: str, stage: str, harness: str, model: str, outcome: str, t0: float, **extra):
@@ -234,10 +230,10 @@ async def _new_product(order, product_id, world, real_world):
 
     # 4. deploy + release
     c.set_order(order_id, "deploying", "deploy", "starting version 1.0.0")
-    app_name = "larkspur_v0" if is_larkspur(order) else "policy_v1"
+    app_name = "larkspur_v1" if is_larkspur(order) else "policy_v1"
     c.set_live(product_id, "1.0.0", order_id, world, app_name)
     sha = c.commit_sha()
-    notes = "box desk v0 (learning: records, hands to a person)" if app_name.startswith("larkspur") else "refund desk v1: policy v1 (R1-R12)"
+    notes = "box desk v1: cutoffs, allergens, missing/spoiled money, approvals (#accounts, #office-orders), packing report" if app_name.startswith("larkspur") else "refund desk v1: policy v1 (R1-R12)"
     release = {"product_id": product_id, "version": "1.0.0", "commit_sha": sha if len(sha) >= 7 else "0000000",
                "repo_url": c.describe()["repo_url"] or "https://github.com/", "notes": notes}
     if w:
@@ -260,7 +256,11 @@ async def _change(order, product_id, world, real_world):
     c.set_order(order_id, "deploying", "switch", "starting 1.1.0 beside 1.0.0")
     cur = (c.live(product_id) or {}).get("policy") or "policy_v1"
     nxt = cur if str(cur).startswith("larkspur") else "policy_v2"
-    c.set_live(product_id, "1.1.0", order_id, world if world.get("app_token") else None, nxt)        # the switch: new deliveries use the new version
+    if str(cur).startswith("larkspur"):
+        from larkspur import desk
+        desk.apply_change(product_id, order.get("request_text") or json.dumps(order, default=str))
+    keep = world if world.get("app_token") else (c.live(product_id) or {}).get("world")
+    c.set_live(product_id, "1.1.0", order_id, keep, nxt)        # the switch: new deliveries use the new version
     sha = c.commit_sha()
     if real_world:
         w = MCPClient(world["mcp_url"], world["factory_token"])

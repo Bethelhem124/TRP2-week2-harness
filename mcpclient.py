@@ -11,6 +11,7 @@ from __future__ import annotations
 import asyncio
 import itertools
 import json
+import random
 
 import httpx
 
@@ -18,13 +19,29 @@ PROTOCOL = "2025-06-18"
 
 
 class MCPError(Exception):
-    def __init__(self, message: str, status: int | None = None, data=None):
+    def __init__(self, message: str, status: int | None = None, data=None, retry_after: float | None = None):
         super().__init__(message)
-        self.status, self.data = status, data
+        self.status, self.data, self.retry_after = status, data, retry_after
+
+
+def backoff(attempt: int, err=None) -> float:
+    """How long to wait before retry number `attempt` (1, 2, 3...): 1, 2, 4, 8, 16, 30 s plus a little randomness,
+    or the server's Retry-After when it sends one (lead tutor's tip: no instant retry loops)."""
+    ra = getattr(err, "retry_after", None)
+    if ra:
+        return min(float(ra), 60.0) + random.uniform(0, 1)
+    return min(2 ** (attempt - 1), 30) * random.uniform(0.8, 1.3)
+
+
+def run_is_over(err) -> bool:
+    """A closed run: its token answers 401/403 or says expired. Stop calling with it."""
+    msg = str(err).lower()
+    return getattr(err, "status", None) in (401, 403) or any(s in msg for s in ("expired", "run_ended", "run ended",
+                                                                                "run_closed", "run is closed", "unauthorized"))
 
 
 class MCPClient:
-    def __init__(self, url: str, token: str, timeout: float = 60.0, name: str = "bethelhem-harness"):
+    def __init__(self, url: str, token: str, timeout: float = 30.0, name: str = "bethelhem-harness"):
         self.url, self.token, self.name = url, token, name
         self.session_id: str | None = None
         self._ids = itertools.count(1)
@@ -44,7 +61,12 @@ class MCPClient:
         if "mcp-session-id" in r.headers:
             self.session_id = r.headers["mcp-session-id"]
         if r.status_code >= 400:
-            raise MCPError(f"HTTP {r.status_code}: {r.text[:300]}", r.status_code)
+            ra = r.headers.get("retry-after")
+            try:
+                ra = float(ra) if ra else None
+            except ValueError:
+                ra = None
+            raise MCPError(f"HTTP {r.status_code}: {r.text[:300]}", r.status_code, retry_after=ra)
         if "id" not in payload:            # a notification has no answer
             return None
         if r.headers.get("content-type", "").startswith("text/event-stream"):
