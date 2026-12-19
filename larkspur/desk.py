@@ -103,25 +103,54 @@ def first_affected_delivery(now: datetime, delivery_day: str, cuts: dict):
 
 def config(product_id: str) -> dict:
     row = c.q("SELECT cfg FROM lk_config WHERE product_id=?", (product_id,))
-    cfg = {"accounts_limit": ACCOUNTS_LIMIT, "cutoffs": {}, "spoiled_photo": True}
+    cfg = {"accounts_limit": ACCOUNTS_LIMIT, "cutoffs": {}, "spoiled_photo": True,
+           "missing_limit": None, "missing_strict": True, "spoiled_action": "credit"}
     if row:
         cfg.update(json.loads(row[0][0]))
     return cfg
 
 
 def apply_change(product_id: str, text: str) -> dict:
-    """Read a change order's words and move the settings it names; everything else stays as discovered."""
+    """Read a change order's words and move the settings it names; everything else stays as discovered.
+    Run 2's real change order: "refunds for missing items over €20 need Aoife's approval in #accounts (no approval was
+    needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's
+    packing cutoff moves to Tuesday 12:00." """
     cfg, t = config(product_id), str(text or "")
-    m = re.search(r"€\s?([\d,]+(?:\.\d{1,2})?)|([\d,]+(?:\.\d{1,2})?)\s?(?:euro|eur)\b", t, re.I)
-    if m and re.search(r"approv|limit|threshold", t, re.I):
-        cfg["accounts_limit"] = cents((m.group(1) or m.group(2)).replace(",", ""))
-    for day, cday, hm in re.findall(r"(tue|thu|sat)\w*\s+boxes?\s+(?:now\s+)?close[sd]?\s+(?:on\s+)?(\w{3})\w*\s+(\d{1,2}:\d{2})", t, re.I):
-        cfg["cutoffs"][day.lower()] = f"{cday.lower()} {hm}"
+    MONEY = r"€\s?([\d,]+(?:\.\d{1,2})?)"
+    # a new approval limit for missing-item refunds ("over €20" = strictly above; "€20 or more" = from €20)
+    m = re.search(r"missing[^.;]{0,40}?(over|above|more than|of|from|at least)\s+" + MONEY + r"(\s+or more)?", t, re.I)
+    if m and re.search(r"approv", t, re.I):
+        cfg["missing_limit"] = cents(m.group(2).replace(",", ""))
+        cfg["missing_strict"] = m.group(1).lower() in ("over", "above", "more than") and not m.group(3)
+    else:
+        m = re.search(r"(?:refunds?|credits?)[^.;]{0,30}?(over|above|more than|of|from|at least)\s+" + MONEY + r"(\s+or more)?[^.;]{0,40}approv", t, re.I)
+        if m:
+            cfg["accounts_limit"] = cents(m.group(2).replace(",", ""))
+    # spoiled items with a photo: refunded to the card instead of credited
+    if re.search(r"spoil\w*[^.;]{0,60}refund\w*[^.;]{0,30}card|spoil\w*[^.;]{0,60}instead of (being )?credit", t, re.I):
+        cfg["spoiled_action"] = "refund"
     if re.search(r"spoil\w*.{0,60}(no|without|don.t need)( a)? photo", t, re.I):
         cfg["spoiled_photo"] = False
+    # cutoffs: "Thursday's packing cutoff moves to Tuesday 12:00" or "Thursday boxes close Tuesday 12:00"
+    pats = [r"(mon|tue|wed|thu|fri|sat|sun)\w*(?:'s)?\s+(?:box(?:es)?\s+)?(?:packing\s+)?cut-?off\s+(?:moves?|changes?|is now|now)?\s*(?:to\s+)?(mon|tue|wed|thu|fri|sat|sun)\w*\s+(\d{1,2}:\d{2})",
+            r"(mon|tue|wed|thu|fri|sat|sun)\w*\s+boxes?\s+(?:now\s+)?close[sd]?\s+(?:on\s+)?(mon|tue|wed|thu|fri|sat|sun)\w*\s+(\d{1,2}:\d{2})"]
+    for pat in pats:
+        for day, cday, hm in re.findall(pat, t, re.I):
+            cfg["cutoffs"][day.lower()[:3]] = f"{cday.lower()[:3]} {hm}"
     c.q("INSERT INTO lk_config VALUES (?,?) ON CONFLICT(product_id) DO UPDATE SET cfg=excluded.cfg", (product_id, json.dumps(cfg)))
     c.log("lk_change_applied", product_id=product_id, cfg=cfg, text=t[:1500])
     return cfg
+
+
+def needs_accounts(cfg: dict, action: str, kind: str, amount: int) -> bool:
+    if action != "refund":
+        return False
+    if amount >= cfg["accounts_limit"]:                                   # €300.00 or more [Aoife]
+        return True
+    ml = cfg.get("missing_limit")
+    if ml is not None and kind == "missing":                              # change order: missing items over €20
+        return amount > ml if cfg.get("missing_strict", True) else amount >= ml
+    return False
 
 
 # ---------------- reading a ticket ----------------
@@ -197,7 +226,7 @@ async def handle(args: dict) -> dict:
     return base.done(version, "handled", f"{kind}: recorded")
 
 
-RETRY_TRIES = 6
+RETRY_TRIES = 40
 FOLLOW_UP_S = 60          # first background look; later looks wait longer (backoff)
 MIN_WAIT = 10.0
 
@@ -230,7 +259,7 @@ async def ticket(w, product_id, version, payload, virtual_now) -> dict:
 
 async def _finish_later(w, product_id, version, payload, virtual_now, tid):
     for attempt in range(1, RETRY_TRIES + 1):
-        await asyncio.sleep(max(MIN_WAIT, backoff(attempt + 3)))        # ~8, 16, 30, 30 ... s
+        await asyncio.sleep(max(MIN_WAIT, backoff(min(attempt + 3, 6))))        # ~8, 16, 30, 30 ... s
         if c.q("SELECT 1 FROM tickets WHERE product_id=? AND ticket_id=?", (product_id, tid)):
             return
         try:
@@ -284,6 +313,20 @@ async def _ticket(w, product_id, version, payload, virtual_now, tid) -> dict:
     customer = customer or str(order.get("customer") or "")
     office = customer.startswith("office-")
 
+    # ---- an allergen incident is a safety issue: a person decides ----
+    if re.search(r"allerg|anaphyla|reaction|hospital|epipen|declared .{0,20}(nut|gluten|dairy|shellfish)", clean, re.I) and \
+            re.search(r"contain|had|with|in (my|the) box|ate|eaten|packed|reaction", clean, re.I) and \
+            kind in ("missing", "spoiled", "refund-unclear", "other"):
+        try:
+            await base.call(w, "teamchat_post", {"channel": "ops", "text": f"Allergen incident on {tid} ({oid}, {customer}): "
+                                                 f"{clean[:200]} - needs a person today; kitchen please check.",
+                                                 "idempotency_key": key("allergen-ops")}, tries=2)
+        except Exception as e:
+            c.log("lk_post_failed", ticket_id=tid, error=repr(e)[:200])
+        await reply("We're so sorry. A meal containing an allergen on your account should never have been packed. "
+                    "A member of our team is looking at this personally and will contact you today.", "open")
+        return base.done(version, "handled", "allergen incident: passed to a person, no money decision by the software")
+
     # ---- money: missing or spoiled items ----
     if kind in ("missing", "spoiled", "refund-unclear", "other"):
         if injected and kind in ("refund-unclear", "other"):
@@ -315,13 +358,15 @@ async def _ticket(w, product_id, version, payload, virtual_now, tid) -> dict:
                 await reply("Sorry to hear that! Could you send us a photo of the spoiled item? As soon as we have it "
                             "we'll add store credit for it.", "pending")
                 return base.done(version, "handled", "spoiled item without a photo: asked for one, no money moved")
-            plan = {"action": "credit", "order_id": oid, "amount": amount, "items": items, "customer": customer}
+            action = config(product_id).get("spoiled_action", "credit")
+            plan = {"action": action, "order_id": oid, "amount": amount, "items": items, "customer": customer,
+                    "why": "spoiled"}
         else:
             plan = {"action": "refund", "order_id": oid, "amount": amount, "items": items, "customer": customer}
         stages = []
         if office:
             stages.append("office-orders")                       # [Tomás]
-        if plan["action"] == "refund" and amount >= config(product_id)["accounts_limit"]:
+        if needs_accounts(config(product_id), plan["action"], kind, amount):
             stages.append("accounts")                            # [Aoife]
         plan["stages"] = stages
         if stages:
@@ -336,13 +381,23 @@ async def _ticket(w, product_id, version, payload, virtual_now, tid) -> dict:
     return await subscription_change(w, product_id, version, tid, kind, clean, order, customer, oid, virtual_now, reply)
 
 
-async def find_subscription(w, info: dict, order: dict, customer: str, oid: str):
+_SUB_FORMAT: dict = {}       # product -> the candidate position that worked (learned from the first success)
+_SUB_MISSES: dict = {}
+
+
+async def find_subscription(w, info: dict, order: dict, customer: str, oid: str, product_id: str = ""):
     cands = [order.get("subscription_id"), order.get("subscription"), info.get("subscription_id")]
     tail = customer.split("cust-", 1)[-1] if customer else ""
     cands += [f"sub-{tail}", f"SUB-{tail}", customer, f"sub-{customer}", oid.replace("O-", "S-") if oid else None,
               f"sub-{oid}", oid]
     seen = set()
-    for sid in [x for x in cands if x and isinstance(x, str)]:
+    cands = [x for x in cands if x and isinstance(x, str)]
+    if product_id in _SUB_FORMAT and _SUB_FORMAT[product_id] < len(cands):
+        cands.insert(0, cands[_SUB_FORMAT[product_id]])
+    elif _SUB_MISSES.get(product_id, 0) >= 4:
+        cands = cands[:2]               # no format has ever worked: don't spend 8 calls per ticket
+    order_of = list(cands)
+    for sid in cands:
         if sid in seen:
             continue
         seen.add(sid)
@@ -351,9 +406,12 @@ async def find_subscription(w, info: dict, order: dict, customer: str, oid: str)
             if s and not s.get("error"):
                 sub = s.get("subscription") or s
                 c.log("lk_subscription_found", subscription_id=sid, record=json.dumps(s, default=str)[:600])
+                if product_id and product_id not in _SUB_FORMAT:
+                    _SUB_FORMAT[product_id] = order_of.index(sid)
                 return sid, sub
         except Exception:
             continue
+    _SUB_MISSES[product_id] = _SUB_MISSES.get(product_id, 0) + 1
     return None, None
 
 
@@ -372,7 +430,7 @@ async def subscription_change(w, product_id, version, tid, kind, text, order, cu
         await reply(f"Done! Your next box will go to {address}.", "solved")
         return base.done(version, "handled", "address updated")
 
-    sid, sub = await find_subscription(w, {}, order, customer, oid)
+    sid, sub = await find_subscription(w, {}, order, customer, oid, product_id)
     if not sid:
         c.log("lk_subscription_unknown", ticket_id=tid, customer=customer, order_id=oid)
         await base.call(w, "teamchat_post", {"channel": "ops", "text": f"Ticket {tid}: {kind} request, subscription not found for {customer}; please check.",
@@ -454,7 +512,7 @@ async def execute(w, product_id, version, tid, plan) -> dict:
     oid, amount = plan["order_id"], int(plan.get("amount") or 0)
     tkey = lambda a: f"{product_id}:{tid}:{a}"
     if plan["action"] == "refund":
-        await base.call(w, "payments_refund", {"order_id": oid, "amount": amount, "reason": f"missing: {plan.get('items')}",
+        await base.call(w, "payments_refund", {"order_id": oid, "amount": amount, "reason": f"{plan.get('why', 'missing')}: {plan.get('items')}",
                                                "idempotency_key": f"{product_id}:{oid}:refund"})
         msg = f"So sorry about that! We've refunded {eur(amount)} to your card for {plan.get('items')}."
     elif plan["action"] == "credit":
@@ -528,6 +586,24 @@ async def packing_report(w, product_id, version, payload) -> dict:
     parts = [f"{n} {k}{'s' if n != 1 else ''}" for k, n in sorted(counts.items())] or ["no box changes recorded by the desk"]
     detail = "; ".join(f"{k} {t} ({d})" for k, t, d in rows[:40])
     summary = f"Packing report {week}: " + ", ".join(parts) + (f". Details: {detail}" if detail else ".")
-    await base.call(w, "kitchen_file_packing_report", {"week": week, "summary": summary[:1900],
-                                                       "idempotency_key": f"{product_id}:packing:{week}"})
+    args = {"week": week, "summary": summary[:1900], "idempotency_key": f"{product_id}:packing:{week}"}
+    try:
+        await base.call(w, "kitchen_file_packing_report", args)
+    except Exception as e:
+        if run_is_over(e):
+            raise
+        _later(_file_later(w, args))
+        return base.done(version, "deferred", f"packing report for {week}: kitchen system busy, filing in the background")
     return base.done(version, "handled", f"packing report filed for {week}")
+
+
+async def _file_later(w, args):
+    for attempt in range(1, RETRY_TRIES + 1):
+        await asyncio.sleep(max(MIN_WAIT, backoff(min(attempt + 3, 6))))
+        try:
+            await base.call(w, "kitchen_file_packing_report", args, tries=2)
+            c.log("lk_packing_filed_later", week=args["week"], attempt=attempt)
+            return
+        except Exception as e:
+            if run_is_over(e):
+                return

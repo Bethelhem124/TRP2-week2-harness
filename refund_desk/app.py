@@ -118,8 +118,13 @@ async def call(w: MCPClient, tool: str, args: dict, tries: int = 5):
             return res
         except MCPError as e:
             msg = str(e)
-            transient = e.status in (429, 500, 502, 503, 504) or any(
-                s in msg.lower() for s in ("503", "unavailable", "timeout", "temporarily", "try again"))
+            low = msg.lower()
+            # tutors' report (16:00): busy servers also answered an EMPTY error {"code": 0, "message": ""} and
+            # "Internal server error" with no status. Those are temporary too: retry them, never read them as "not found".
+            transient = e.status in (429, 500, 502, 503, 504) or not low.strip(" :{}\"'") or any(
+                s in low for s in ("503", "502", "504", "unavailable", "timeout", "temporarily", "try again",
+                                   "internal", "server error", "busy", "the call failed", "closed", "disconnect",
+                                   '"message": ""', "'message': ''", "code\": 0", "code': 0"))
             c.log("world_call", tool=name, args=real_args, ok=False, error=msg[:300], attempt=i + 1)
             if run_is_over(e):
                 c.log("run_over", tool=name, error=msg[:200])

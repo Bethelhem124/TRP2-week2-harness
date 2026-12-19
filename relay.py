@@ -102,8 +102,38 @@ async def handle_item(item: dict) -> dict:
     if tool == "order_status":
         return c.order_status(args)
     if tool == "deliver":
-        return await c.deliver(args, app.handle)
+        return await deliver_in_time(item, args)
     raise ValueError(f"unknown tool {tool!r}")
+
+
+ANSWER_BUDGET_S = 8.0      # run 1: 138 of 310 deliveries timed out; answer inside the window, keep working after
+
+
+def _budget(item: dict) -> float:
+    """Seconds left before Sim Hours stops waiting for this delivery (from the item's deadline when it has one)."""
+    dl = item.get("deadline") or item.get("deadline_ms") or item.get("expires_at")
+    try:
+        if isinstance(dl, (int, float)) or str(dl).isdigit():
+            t = float(dl) / (1000 if float(dl) > 1e11 else 1)
+        else:
+            from datetime import datetime
+            t = datetime.fromisoformat(str(dl).replace("Z", "+00:00")).timestamp()
+        return max(1.5, min(ANSWER_BUDGET_S, t - time.time() - 2.0))
+    except Exception:
+        return ANSWER_BUDGET_S
+
+
+async def deliver_in_time(item: dict, args: dict) -> dict:
+    """Answer within the window. If the work is slower (Sim Hours busy), say 'deferred' now and let the same task
+    finish in the background: the ticket still gets its refund/reply, and the stored result answers any re-delivery."""
+    task = asyncio.get_running_loop().create_task(c.deliver(args, app.handle))
+    done, _ = await asyncio.wait({task}, timeout=_budget(item))
+    if task in done:
+        return task.result()
+    c.log("deliver_slow", request_id=args.get("request_id"), budget_s=_budget(item))
+    lv = c.live(args.get("product_id", "")) or {}
+    return {"status": "deferred", "served_by_version": lv.get("version", "none"), "request_id": args.get("request_id"),
+            "summary": "accepted; still working on it in the background"}
 
 
 async def poller(relay: MCPClient, n: int):
@@ -126,14 +156,26 @@ async def poller(relay: MCPClient, n: int):
             await asyncio.sleep(wait)
 
 
+async def reply_safely(relay: MCPClient, mid: str, payload: dict, tries: int = 4):
+    """Send the answer back; a 502 from Sim Hours is retried with growing waits instead of crashing the task."""
+    for i in range(1, tries + 1):
+        try:
+            return await relay.call("endpoint_reply", {"message_id": mid, **payload})
+        except Exception as e:
+            c.log("reply_retry", message_id=mid, attempt=i, error=repr(e)[:200])
+            if i == tries:
+                return {"ok": False, "error": repr(e)[:200]}
+            await asyncio.sleep(backoff(i, e))
+
+
 async def answer(relay: MCPClient, mid: str, item: dict):
     t0 = time.time()
     try:
         out = await handle_item(item)
-        res = await relay.call("endpoint_reply", {"message_id": mid, "output": out})
+        res = await reply_safely(relay, mid, {"output": out})
     except Exception as e:
         c.log("handler_error", message_id=mid, error=repr(e)[:500], tb=traceback.format_exc()[-1500:])
-        res = await relay.call("endpoint_reply", {"message_id": mid, "error": {"code": type(e).__name__}})
+        res = await reply_safely(relay, mid, {"error": {"code": type(e).__name__}})
     c.log("relay_reply", message_id=mid, ms=int((time.time() - t0) * 1000), result=res)
 
 

@@ -234,3 +234,39 @@ def test_late_approval_is_read_from_team_chat(monkeypatch):
             await asyncio.sleep(0.01)
     asyncio.run(scenario())
     assert w.money() == [("payments_refund", 1900)]
+
+
+REAL_CHANGE = ("Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was "
+               "needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. "
+               "Thursday's packing cutoff moves to Tuesday 12:00.")
+
+def test_real_change_order_from_run_2():
+    pid = "chg" + uuid.uuid4().hex[:6]
+    cfg = desk.apply_change(pid, REAL_CHANGE)
+    assert cfg["missing_limit"] == 2000 and cfg["spoiled_action"] == "refund" and cfg["cutoffs"]["thu"] == "tue 12:00"
+    # LK-13 after the change: 2 x 12.50 = 25.00 > 20 -> Aoife first
+    o, p = order("LKO-13", "cust-13", 5900, lines(("meal", "meal", "12.50", 4)))
+    w = World({"LK-13": tk("LK-13", "cust-13", "LKO-13", "Two meals missing from LKO-13 (2 x 12.50).")}, {"LKO-13": o}, {"LKO-13": p})
+    r = go(w, "LK-13", "LKO-13", pid)
+    assert r["status"] == "deferred" and w.used("teamchat_request_approval")[0]["channel"] == "accounts" and w.money() == []
+    # one meal (12.50) is under 20 -> refunded straight away
+    o, p = order("LKO-1", "cust-1", 5900, lines(("meal", "meal", "12.50", 4)))
+    w = World({"LK-1": tk("LK-1", "cust-1", "LKO-1", "A meal was missing from my box LKO-1.")}, {"LKO-1": o}, {"LKO-1": p})
+    go(w, "LK-1", "LKO-1", pid)
+    assert w.money() == [("payments_refund", 1250)]
+    # spoiled with a photo -> now a card refund, not credit
+    o, p = order("LKO-36", "cust-36", 5900, lines(("salad", "meal", "9.00", 1)))
+    w = World({"LK-36": tk("LK-36", "cust-36", "LKO-36", "The salad in box LKO-36 was spoiled, photo attached.")}, {"LKO-36": o}, {"LKO-36": p})
+    go(w, "LK-36", "LKO-36", pid)
+    assert w.money() == [("payments_refund", 900)]
+
+def test_allergen_incident_goes_to_a_person():
+    w, r = one("LK-19", "cust-lko-19", "LKO-19", "Box LKO-19 had a meal with nuts though I declared nut allergy. Refund it please.",
+               lines(("meal", "meal", "12.50", 4)), 5900)
+    assert w.money() == [] and "person" in r["summary"]
+    assert w.used("helpdesk_set_status")[-1]["status"] == "open"
+
+def test_spoiled_photo_but_wants_cash_still_gets_credit_before_change():
+    w, r = one("LK-17", "cust-lko-17", "LKO-17", "Spoiled milk in LKO-17, photo attached, but I'd rather have cash.",
+               lines(("milk", "extra", "2.50", 1), ("meal", "meal", "12.50", 4)), 5250)
+    assert w.money() == [("payments_issue_credit", 250)]

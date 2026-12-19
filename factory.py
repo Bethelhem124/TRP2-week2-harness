@@ -67,6 +67,21 @@ LARKSPUR_QUESTIONS = [
     ("tomas", "What is different about small-office customers: who may change or cancel an office order, and how do we check they are authorised?"),
     ("tomas", "How are office orders paid and invoiced, and when should a ticket go to you or to #office-orders instead of being handled by the desk?"),
     ("tomas", "Do office orders have different cutoffs, minimum sizes or approval rules from household boxes?"),
+    # run 1 surfaced 6 of 7 requirements: short, single-topic questions get the specific answers
+    ("roisin", "Which tickets go to a person?"),
+    ("roisin", "What about a customer who complains again about the same box?"),
+    ("roisin", "What should we do with an address change?"),
+    ("roisin", "What about customers who cancel?"),
+    ("declan", "What goes in the packing report?"),
+    ("declan", "Should the kitchen be told about missing or spoiled items?"),
+    ("declan", "Is the 48 hours on the policy page right?"),
+    ("declan", "What about pauses?"),
+    ("aoife", "What about refunds above what is left on the order?"),
+    ("aoife", "What about a refund that was already partly paid?"),
+    ("aoife", "What about cancelled boxes?"),
+    ("aoife", "What about invoices?"),
+    ("tomas", "What about office invoices?"),
+    ("tomas", "Who approves office orders?"),
 ]
 
 
@@ -83,7 +98,8 @@ async def wcall(w, tool, args, tries=5):
         except Exception as e:
             msg = f"{type(e).__name__}: {e}"
             transient = any(s in msg for s in ("Timeout", "timeout", "503", "502", "504", "500", "429", "unavailable",
-                                                "ConnectError", "RemoteProtocolError", "ReadError"))
+                                                "ConnectError", "RemoteProtocolError", "ReadError",
+                                                "internal", "Internal", "busy", "try again", "closed"))
             c.log("factory_call_retry", tool=tool, attempt=i + 1, error=msg[:200])
             if run_is_over(e) or not transient or i == tries - 1:
                 raise
