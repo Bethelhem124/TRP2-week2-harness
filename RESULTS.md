@@ -53,3 +53,18 @@ Why:
 - One hidden requirement (number 7) was never surfaced in discovery.
 - `deferred` answers are finished by a background job, but this repo does not yet count how many of the 57 deferred
   deliveries in run 3 were finished. That figure is not claimed here.
+
+## Routing and cost (`evidence/ledger/`)
+
+**Routing choice:** every stage is routed to deterministic code, not to a language model. Discovery is code asking
+the people the factory's questions; the gate is pytest; deciding a ticket and moving money is code in
+`larkspur/desk.py` and `refund_desk/`. The ledger records each stage with `harness` (`harness` or `pytest`),
+`model: none`, `tokens: 0` and `cost_usd: 0.0`.
+
+**Why:** money must never move because of text a customer wrote, and a rule written in code gives the same answer
+every time, which the exactly-once and consistency checks reward.
+
+**What the ledger shows it gained:** no model cost on any stage (every row in `evidence/ledger/` has `tokens: 0`
+and `cost_usd: 0.0`), and the run 3 debrief shows consistency 10 of 10 and 0 unsafe side effects. The trade-off:
+customer text the rules did not expect gets a question or a hand-off instead of an answer (for example "asked
+which item" in `evidence/larkspur_run3_final/deliveries.csv`).

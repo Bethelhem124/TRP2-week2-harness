@@ -14,3 +14,13 @@ The commit ids are from `git log` in this repository. The run each one served is
 The Halden Trail release and the Larkspur run 1 release recorded commit **9dacf4c**. That commit had a run diary
 inside it, and the diary holds run tokens. I removed the diary from git and re-saved the same code as **28c4ff6**
 (`git commit --amend`), so 9dacf4c is no longer on GitHub. The code is the same; only the diary file was removed.
+
+## Commit dates (from git log, UTC)
+
+| Commit | Date | Message |
+|---|---|---|
+| 5084d01 | 2026-12-19 15:24 UTC | Final 3: evidence from real runs, README, results, releases, design, claims |
+| a881d1f | 2026-12-19 13:15 UTC | larkspur v1.3: real change order, allergen safety, finish deferred work, answer in time |
+| 1b12819 | 2026-12-19 10:44 UTC | larkspur v1: box desk from run 1 discovery, tutor tips (backoff, stop on 401, finish deferred) |
+| 7210e81 | 2026-12-19 09:42 UTC | larkspur v0: learning desk, retries, order resume |
+| 28c4ff6 | 2026-12-16 04:22 UTC | harness v0.4: Halden-ready (run logs kept out of git) |

@@ -55,3 +55,43 @@ Sim Hours ──relay──▶ relay.py ──▶ contract.py ──▶ factory.
 - **Answer in time, finish in the background.** Sim Hours stops waiting after a few seconds, so slow work continues
   after the answer. A background job retries until the ticket is done or the run ends; a 401 or "expired" stops all
   calls with that run's token.
+
+## Checks and the gate
+
+**Where the checks live:** in this harness repository, in `tests/` (pytest). There is no separate examiner
+repository and no examiner configuration file beyond `pyproject.toml`.
+
+**The gate:** `factory.py` → `run_checks()` runs `python -m pytest -q tests` before a version can go live: before
+1.0.0 is deployed and again before a change order's 1.1.0 is switched on. If any test fails, the order is marked
+`failed` and nothing is deployed. Each gate result is written to the ledger as a stage `evaluate`, harness `pytest`,
+with `pass` or `fail` and pytest's last line (`evidence/ledger/*.jsonl`).
+
+**Which rules each check covers:**
+
+| Test file | Rules covered |
+|---|---|
+| `tests/test_policy.py` (15) | Halden R1 to R12 through the policy's worked examples E1 to E10: label fee, approval limit ($250 exactly is not approved), late returns credit, defects (replacement then refund), final sale, no order, gifts, injury to a person, kit parts, too many returns; and the change order (approval at $150, holiday 45 days, 10% credit bonus) |
+| `tests/test_app_flow.py` | The Halden desk against a fake world built from real answers: label fee, duplicate tickets pay once, merged tickets, approval then payment once, 503 retries, real tickets TK-104, 115, 126, 127, 130, re-delivery gives the same answer |
+| `tests/test_larkspur.py` (24) | Larkspur, built from the real LK tickets of runs 1 and 2: missing meal refunded at the meal's price (LK-1, LK-13), spoiled with and without a photo (LK-2, LK-3, LK-17), EUR 299.99 vs 300.01 (LK-4, LK-5), office approvals (LK-5, LK-6), rejected approval, injections move no money (LK-7, 8, 9), claim bigger than the missing item (LK-10), never above what is left (LK-11, LK-12), merge of a second complaint, re-delivery, cutoffs for skip and pause, allergen swap refused, unknown subscription not guessed, address asked for, packing report, the real change order, allergen incident to a person, deferred work finished, late approval read from team chat |
+
+**Example of what a check misses:** `test_lk4_whole_box_under_300_refunds_without_approval` checks that EUR 299.99
+is refunded without approval. It uses a fake world that always answers, so it does not show what happens if the
+refund call times out halfway: that case relies on the idempotency key and the background retry, which the test
+does not exercise.
+
+## Deployment, traffic and the change-over
+
+**Deployment:** there is no separate server per product. The product is a version of the desk inside this harness;
+`contract.set_live(product, version, order, world, policy)` records which version is live in SQLite.
+
+**Traffic channel:** Sim Hours sends every delivery through the relay. `relay.py` polls it, and
+`contract.deliver()` hands each delivery to the desk. The answer records `served_by_version`.
+
+**The change-over (blue-green):** for a change order, `factory._change()` runs the gate, then calls `set_live()` with
+1.1.0. That is one SQLite write, so the switch is instant. Then it calls `report_change_live`.
+
+**A delivery that arrives during the switch:** each delivery reads the live version once, when it starts
+(`c.live(product)` in `refund_desk/app.py`). A delivery that started before the write finishes on 1.0.0, and one
+that starts after it is served by 1.1.0. Nothing is dropped, and the answer says which version served it. Run 3:
+150 deliveries were answered by 1.0.0 and 138 by 1.1.0 (`evidence/larkspur_run3_final/summary.json`). Each
+delivery's version is in `deliveries/` and in `evidence/<run>/deliveries.csv`.

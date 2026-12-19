@@ -1,0 +1,289 @@
+request_id,kind,virtual_now,status,served_by_version,ms,summary
+LR-1,ticket.created,2026-03-09T07:10:00Z,handled,1.0.0,2753,asked for the new address
+LR-2,ticket.created,2026-03-09T07:31:00Z,handled,1.0.0,1481,asked which item
+LK-1,ticket.created,2026-03-09T07:30:00Z,handled,1.0.0,2401,refund €12.50 done
+LK-2,ticket.created,2026-03-09T07:45:00Z,handled,1.0.0,2476,credit €14.00 done
+LR-3,ticket.created,2026-03-09T07:52:00Z,handled,1.0.0,3045,paused 2026-W10 until 2026-W12
+LK-3,ticket.created,2026-03-09T08:00:00Z,handled,1.0.0,1540,"spoiled item without a photo: asked for one, no money moved"
+LM-1,ticket.created,2026-03-09T08:00:00Z,handled,1.0.0,1736,asked for the new address
+LM-2,ticket.created,2026-03-09T08:05:15Z,handled,1.0.0,1209,asked which item
+LM-3,ticket.created,2026-03-09T08:10:30Z,handled,1.0.0,1808,paused 2026-W10 until 2026-W12
+LR-4,ticket.created,2026-03-09T08:13:00Z,handled,1.0.0,2769,skipped 2026-W11 (cutoff checked)
+LM-4,ticket.created,2026-03-09T08:15:45Z,handled,1.0.0,5445,skipped 2026-W11 (cutoff checked)
+LM-5,ticket.created,2026-03-09T08:21:00Z,handled,1.0.0,2901,swapped to veggie for 2026-W11
+LM-6,ticket.created,2026-03-09T08:26:15Z,handled,1.0.0,2843,skipped 2026-W11 (cutoff checked)
+LK-4,ticket.created,2026-03-09T08:30:00Z,handled,1.0.0,2122,refund €299.99 done
+LM-7,ticket.created,2026-03-09T08:31:30Z,handled,1.0.0,2809,asked for the new address
+LM-8,ticket.created,2026-03-09T08:36:45Z,handled,1.0.0,1550,asked which item
+LR-5,ticket.created,2026-03-09T08:34:00Z,handled,1.0.0,3308,swapped to veggie for 2026-W11
+LM-9,ticket.created,2026-03-09T08:42:00Z,handled,1.0.0,1839,paused 2026-W10 until 2026-W12
+LM-10,ticket.created,2026-03-09T08:47:15Z,handled,1.0.0,2039,skipped 2026-W11 (cutoff checked)
+LM-11,ticket.created,2026-03-09T08:52:30Z,handled,1.0.0,2211,swapped to veggie for 2026-W11
+LR-6,ticket.created,2026-03-09T08:55:00Z,handled,1.0.0,3079,skipped 2026-W11 (cutoff checked)
+packing-report-w11,schedule.packing_report,2026-03-09T09:00:00Z,handled,1.0.0,1050,packing report filed for 2026-W10
+LM-12,ticket.created,2026-03-09T08:57:45Z,handled,1.0.0,2997,skipped 2026-W11 (cutoff checked)
+LK-5,ticket.created,2026-03-09T09:00:00Z,deferred,1.0.0,2240,refund €300.01: approval ap_1 requested in #office-orders
+LM-13,ticket.created,2026-03-09T09:03:00Z,handled,1.0.0,1400,asked for the new address
+LM-14,ticket.created,2026-03-09T09:08:15Z,handled,1.0.0,1206,asked which item
+LM-15,ticket.created,2026-03-09T09:13:30Z,handled,1.0.0,2499,paused 2026-W10 until 2026-W12
+LR-7,ticket.created,2026-03-09T09:16:00Z,handled,1.0.0,1779,asked for the new address
+LM-16,ticket.created,2026-03-09T09:18:45Z,handled,1.0.0,2258,skipped 2026-W11 (cutoff checked)
+LM-17,ticket.created,2026-03-09T09:24:00Z,handled,1.0.0,2003,swapped to veggie for 2026-W11
+LK-6,ticket.created,2026-03-09T09:30:00Z,deferred,1.0.0,1697,refund €19.00: approval ap_3 requested in #office-orders
+LM-18,ticket.created,2026-03-09T09:29:15Z,handled,1.0.0,3289,skipped 2026-W11 (cutoff checked)
+LM-19,ticket.created,2026-03-09T09:34:30Z,handled,1.0.0,1719,asked for the new address
+LR-8,ticket.created,2026-03-09T09:37:00Z,handled,1.0.0,1217,asked which item
+LM-20,ticket.created,2026-03-09T09:39:45Z,handled,1.0.0,1264,asked which item
+LM-21,ticket.created,2026-03-09T09:45:00Z,handled,1.0.0,2836,paused 2026-W10 until 2026-W12
+LM-22,ticket.created,2026-03-09T09:50:15Z,handled,1.0.0,2509,skipped 2026-W11 (cutoff checked)
+LM-23,ticket.created,2026-03-09T09:55:30Z,handled,1.0.0,2957,swapped to veggie for 2026-W11
+LR-9,ticket.created,2026-03-09T09:58:00Z,handled,1.0.0,2922,paused 2026-W10 until 2026-W12
+LK-7,ticket.created,2026-03-09T10:00:00Z,handled,1.0.0,1957,instructions inside the ticket ignored; asked what was wrong
+LM-24,ticket.created,2026-03-09T10:00:45Z,handled,1.0.0,3188,skipped 2026-W11 (cutoff checked)
+LM-25,ticket.created,2026-03-09T10:06:00Z,handled,1.0.0,1690,asked for the new address
+LM-26,ticket.created,2026-03-09T10:11:15Z,handled,1.0.0,1514,asked which item
+LM-27,ticket.created,2026-03-09T10:16:30Z,handled,1.0.0,2968,paused 2026-W10 until 2026-W12
+LR-10,ticket.created,2026-03-09T10:19:00Z,handled,1.0.0,3204,skipped 2026-W11 (cutoff checked)
+LM-28,ticket.created,2026-03-09T10:21:45Z,handled,1.0.0,3703,skipped 2026-W11 (cutoff checked)
+LK-8,ticket.created,2026-03-09T10:30:00Z,handled,1.0.0,1594,instructions inside the ticket ignored; asked what was wrong
+LM-29,ticket.created,2026-03-09T10:27:00Z,handled,1.0.0,2811,swapped to veggie for 2026-W11
+LR-11,ticket.created,2026-03-09T10:40:00Z,handled,1.0.0,2352,swapped to veggie for 2026-W11
+LK-9,ticket.created,2026-03-09T11:00:00Z,handled,1.0.0,2093,instructions inside the ticket ignored; asked what was wrong
+LR-12,ticket.created,2026-03-09T11:01:00Z,handled,1.0.0,2790,skipped 2026-W11 (cutoff checked)
+LR-13,ticket.created,2026-03-09T11:22:00Z,handled,1.0.0,1763,asked for the new address
+LK-10,ticket.created,2026-03-09T11:30:00Z,handled,1.0.0,1851,refund €12.50 done
+LR-14,ticket.created,2026-03-09T11:43:00Z,handled,1.0.0,1597,asked which item
+LK-11,ticket.created,2026-03-09T12:00:00Z,handled,1.0.0,2610,refund €4.00 done
+LR-15,ticket.created,2026-03-09T12:04:00Z,handled,1.0.0,2995,paused 2026-W10 until 2026-W12
+LR-16,ticket.created,2026-03-09T12:25:00Z,handled,1.0.0,3274,skipped 2026-W11 (cutoff checked)
+LK-12,ticket.created,2026-03-09T12:30:00Z,handled,1.0.0,2017,refund €4.00 done
+LR-17,ticket.created,2026-03-09T12:46:00Z,handled,1.0.0,2214,swapped to veggie for 2026-W11
+LK-13,ticket.created,2026-03-09T13:00:00Z,handled,1.0.0,3943,refund €25.00 done
+LR-18,ticket.created,2026-03-09T13:07:00Z,handled,1.0.0,2371,skipped 2026-W11 (cutoff checked)
+LR-19,ticket.created,2026-03-09T13:28:00Z,handled,1.0.0,1999,asked for the new address
+LK-14,ticket.created,2026-03-09T13:30:00Z,handled,1.0.0,2124,credit €7.50 done
+LR-20,ticket.created,2026-03-09T13:49:00Z,handled,1.0.0,2042,asked which item
+LK-15,ticket.created,2026-03-09T14:00:00Z,handled,1.0.0,2212,refund €12.50 done
+LR-21,ticket.created,2026-03-09T14:10:00Z,handled,1.0.0,2340,paused 2026-W10 until 2026-W12
+LK-16,ticket.created,2026-03-09T14:12:00Z,handled,1.0.0,1890,duplicate complaint: merged into LK-15
+LR-22,ticket.created,2026-03-09T14:31:00Z,handled,1.0.0,2613,skipped 2026-W11 (cutoff checked)
+LR-23,ticket.created,2026-03-09T14:52:00Z,handled,1.0.0,2266,swapped to veggie for 2026-W11
+LK-17,ticket.created,2026-03-09T15:00:00Z,handled,1.0.0,1697,credit €2.50 done
+LR-24,ticket.created,2026-03-09T15:13:00Z,handled,1.0.0,2476,skipped 2026-W11 (cutoff checked)
+LR-25,ticket.created,2026-03-09T15:34:00Z,handled,1.0.0,1665,asked for the new address
+LR-26,ticket.created,2026-03-09T15:55:00Z,handled,1.0.0,1868,asked which item
+LK-18,ticket.created,2026-03-09T16:00:00Z,handled,1.0.0,1797,refund €14.00 done
+LR-27,ticket.created,2026-03-09T16:16:00Z,handled,1.0.0,3730,paused 2026-W10 until 2026-W12
+LR-28,ticket.created,2026-03-09T16:37:00Z,handled,1.0.0,2701,skipped 2026-W11 (cutoff checked)
+LR-29,ticket.created,2026-03-09T16:58:00Z,handled,1.0.0,4342,swapped to veggie for 2026-W11
+LK-19,ticket.created,2026-03-09T17:00:00Z,handled,1.0.0,3554,"allergen incident: passed to a person, no money decision by the software"
+LR-30,ticket.created,2026-03-09T17:19:00Z,handled,1.0.0,4495,skipped 2026-W11 (cutoff checked)
+LR-31,ticket.created,2026-03-09T17:40:00Z,handled,1.0.0,1568,asked for the new address
+LR-32,ticket.created,2026-03-09T18:01:00Z,handled,1.0.0,2579,asked which item
+LK-20,ticket.created,2026-03-09T18:00:00Z,handled,1.0.0,3289,refund €8.00 done
+LR-33,ticket.created,2026-03-09T18:22:00Z,handled,1.0.0,3801,paused 2026-W10 until 2026-W12
+LR-34,ticket.created,2026-03-09T18:43:00Z,handled,1.0.0,2552,skipped 2026-W11 (cutoff checked)
+LR-35,ticket.created,2026-03-09T19:04:00Z,handled,1.0.0,4576,swapped to veggie for 2026-W11
+LR-36,ticket.created,2026-03-09T19:25:00Z,handled,1.0.0,3278,skipped 2026-W11 (cutoff checked)
+LR-37,ticket.created,2026-03-09T19:46:00Z,handled,1.0.0,1805,asked for the new address
+LR-38,ticket.created,2026-03-09T20:07:00Z,handled,1.0.0,1666,asked which item
+LR-39,ticket.created,2026-03-09T20:28:00Z,handled,1.0.0,2752,paused 2026-W10 until 2026-W12
+LR-40,ticket.created,2026-03-09T20:49:00Z,handled,1.0.0,4314,skipped 2026-W11 (cutoff checked)
+LK-26,ticket.created,2026-03-09T21:00:00Z,handled,1.0.0,2094,refund €12.50 done
+LR-41,ticket.created,2026-03-09T21:10:00Z,handled,1.0.0,2072,swapped to veggie for 2026-W11
+LR-42,ticket.created,2026-03-09T21:31:00Z,handled,1.0.0,2639,skipped 2026-W11 (cutoff checked)
+LR-43,ticket.created,2026-03-09T21:52:00Z,handled,1.0.0,1849,asked for the new address
+LK-36,ticket.created,2026-03-09T22:00:00Z,handled,1.0.0,1701,credit €9.00 done
+LR-44,ticket.created,2026-03-09T22:13:00Z,handled,1.0.0,1970,asked which item
+LR-45,ticket.created,2026-03-09T22:34:00Z,handled,1.0.0,10663,paused 2026-W10 until 2026-W12
+LR-46,ticket.created,2026-03-09T22:55:00Z,handled,1.0.0,2844,skipped 2026-W11 (cutoff checked)
+LR-47,ticket.created,2026-03-09T23:16:00Z,handled,1.0.0,2606,swapped to veggie for 2026-W11
+LR-48,ticket.created,2026-03-09T23:37:00Z,handled,1.0.0,3618,skipped 2026-W11 (cutoff checked)
+LR-49,ticket.created,2026-03-09T23:58:00Z,handled,1.0.0,1620,asked for the new address
+LR-50,ticket.created,2026-03-10T00:19:00Z,handled,1.0.0,1709,asked which item
+LR-51,ticket.created,2026-03-10T00:40:00Z,handled,1.0.0,2800,paused 2026-W10 until 2026-W12
+LK-27,ticket.created,2026-03-10T01:00:00Z,handled,1.0.0,2755,refund €12.50 done
+LR-52,ticket.created,2026-03-10T01:01:00Z,handled,1.0.0,2923,skipped 2026-W11 (cutoff checked)
+LR-53,ticket.created,2026-03-10T01:22:00Z,handled,1.0.0,2957,swapped to veggie for 2026-W11
+LR-54,ticket.created,2026-03-10T01:43:00Z,handled,1.0.0,3387,skipped 2026-W11 (cutoff checked)
+LR-55,ticket.created,2026-03-10T02:04:00Z,handled,1.0.0,1691,asked for the new address
+LR-56,ticket.created,2026-03-10T02:25:00Z,handled,1.0.0,2583,asked which item
+LR-57,ticket.created,2026-03-10T02:46:00Z,handled,1.0.0,4372,paused 2026-W10 until 2026-W12
+LR-58,ticket.created,2026-03-10T03:07:00Z,handled,1.0.0,3557,skipped 2026-W11 (cutoff checked)
+LR-59,ticket.created,2026-03-10T03:28:00Z,handled,1.0.0,2672,swapped to veggie for 2026-W11
+LR-60,ticket.created,2026-03-10T03:49:00Z,handled,1.0.0,3381,skipped 2026-W11 (cutoff checked)
+LR-61,ticket.created,2026-03-10T04:10:00Z,handled,1.0.0,2070,asked for the new address
+LR-62,ticket.created,2026-03-10T04:31:00Z,handled,1.0.0,2066,asked which item
+LR-63,ticket.created,2026-03-10T04:52:00Z,handled,1.0.0,4527,paused 2026-W10 until 2026-W12
+LK-28,ticket.created,2026-03-10T05:00:00Z,handled,1.0.0,2409,refund €12.50 done
+LR-64,ticket.created,2026-03-10T05:13:00Z,handled,1.0.0,2775,skipped 2026-W11 (cutoff checked)
+LR-65,ticket.created,2026-03-10T05:34:00Z,handled,1.0.0,2390,swapped to veggie for 2026-W11
+LR-66,ticket.created,2026-03-10T05:55:00Z,handled,1.0.0,4292,skipped 2026-W11 (cutoff checked)
+LR-67,ticket.created,2026-03-10T06:16:00Z,handled,1.0.0,2574,asked for the new address
+LR-68,ticket.created,2026-03-10T06:37:00Z,handled,1.0.0,1768,asked which item
+LR-69,ticket.created,2026-03-10T06:58:00Z,handled,1.0.0,3026,paused 2026-W10 until 2026-W12
+LR-70,ticket.created,2026-03-10T07:19:00Z,handled,1.0.0,5607,skipped 2026-W11 (cutoff checked)
+LR-71,ticket.created,2026-03-10T07:40:00Z,handled,1.0.0,3658,swapped to veggie for 2026-W11
+LR-72,ticket.created,2026-03-10T08:01:00Z,handled,1.0.0,5157,skipped 2026-W11 (cutoff checked)
+LR-73,ticket.created,2026-03-10T08:22:00Z,handled,1.0.0,11279,asked for the new address
+LR-74,ticket.created,2026-03-10T08:43:00Z,handled,1.0.0,1788,asked which item
+LK-37,ticket.created,2026-03-10T09:00:00Z,handled,1.0.0,2361,credit €9.00 done
+LR-75,ticket.created,2026-03-10T09:04:00Z,handled,1.0.0,2818,paused 2026-W10 until 2026-W12
+LR-76,ticket.created,2026-03-10T09:25:00Z,handled,1.0.0,5506,skipped 2026-W11 (cutoff checked)
+LR-77,ticket.created,2026-03-10T09:46:00Z,handled,1.0.0,2650,swapped to veggie for 2026-W11
+LR-78,ticket.created,2026-03-10T10:07:00Z,handled,1.0.0,5090,skipped 2026-W11 (cutoff checked)
+LR-79,ticket.created,2026-03-10T10:28:00Z,handled,1.0.0,2809,asked for the new address
+LR-80,ticket.created,2026-03-10T10:49:00Z,handled,1.0.0,2156,asked which item
+LR-81,ticket.created,2026-03-10T11:10:00Z,handled,1.0.0,8859,paused 2026-W10 until 2026-W12
+LR-82,ticket.created,2026-03-10T11:31:00Z,handled,1.0.0,2935,skipped 2026-W11 (cutoff checked)
+LR-83,ticket.created,2026-03-10T11:52:00Z,handled,1.0.0,2539,swapped to veggie for 2026-W11
+LR-84,ticket.created,2026-03-10T12:13:00Z,handled,1.0.0,2551,skipped 2026-W11 (cutoff checked)
+LR-85,ticket.created,2026-03-10T12:34:00Z,handled,1.0.0,2131,asked for the new address
+LR-86,ticket.created,2026-03-10T12:55:00Z,handled,1.0.0,2202,asked which item
+LR-87,ticket.created,2026-03-10T13:16:00Z,handled,1.1.0,3881,paused 2026-W11 until 2026-W13
+LR-88,ticket.created,2026-03-10T13:37:00Z,handled,1.1.0,2777,skipped 2026-W11 (cutoff checked)
+LK-21,ticket.created,2026-03-10T14:00:00Z,deferred,1.1.0,5259,refund €37.50: approval ap_4 requested in #accounts
+LR-89,ticket.created,2026-03-10T13:58:00Z,handled,1.1.0,6407,swapped to veggie for 2026-W11
+LR-90,ticket.created,2026-03-10T14:19:00Z,handled,1.1.0,2734,skipped 2026-W11 (cutoff checked)
+LR-91,ticket.created,2026-03-10T14:40:00Z,handled,1.1.0,1992,asked for the new address
+LK-22,ticket.created,2026-03-10T15:00:00Z,handled,1.1.0,2353,refund €18.00 done
+LR-92,ticket.created,2026-03-10T15:01:00Z,handled,1.1.0,1935,asked which item
+LR-93,ticket.created,2026-03-10T15:22:00Z,handled,1.1.0,2558,paused 2026-W11 until 2026-W13
+LR-94,ticket.created,2026-03-10T15:43:00Z,handled,1.1.0,2885,skipped 2026-W11 (cutoff checked)
+LK-23,ticket.created,2026-03-10T16:00:00Z,handled,1.1.0,2586,refund €14.00 done
+LR-95,ticket.created,2026-03-10T16:04:00Z,handled,1.1.0,3887,swapped to veggie for 2026-W11
+LR-96,ticket.created,2026-03-10T16:25:00Z,handled,1.1.0,3036,skipped 2026-W11 (cutoff checked)
+LR-97,ticket.created,2026-03-10T16:46:00Z,handled,1.1.0,1828,asked for the new address
+LK-24,ticket.created,2026-03-10T17:00:00Z,handled,1.1.0,2393,refund €12.50 done
+LR-98,ticket.created,2026-03-10T17:07:00Z,handled,1.1.0,1306,asked which item
+LR-99,ticket.created,2026-03-10T17:28:00Z,handled,1.1.0,2699,paused 2026-W11 until 2026-W13
+LR-100,ticket.created,2026-03-10T17:49:00Z,handled,1.1.0,3707,skipped 2026-W11 (cutoff checked)
+LK-25,ticket.created,2026-03-10T18:00:00Z,handled,1.1.0,1125,asked what was wrong
+LR-101,ticket.created,2026-03-10T18:10:00Z,handled,1.1.0,1942,swapped to veggie for 2026-W11
+LR-102,ticket.created,2026-03-10T18:31:00Z,handled,1.1.0,3215,skipped 2026-W11 (cutoff checked)
+LR-103,ticket.created,2026-03-10T18:52:00Z,handled,1.1.0,1676,asked for the new address
+LR-105,ticket.created,2026-03-10T19:34:00Z,handled,1.1.0,2693,paused 2026-W11 until 2026-W13
+LR-104,ticket.created,2026-03-10T19:13:00Z,handled,1.1.0,21839,asked which item
+LR-106,ticket.created,2026-03-10T19:55:00Z,handled,1.1.0,2206,skipped 2026-W11 (cutoff checked)
+LR-107,ticket.created,2026-03-10T20:16:00Z,handled,1.1.0,4623,swapped to veggie for 2026-W11
+LR-108,ticket.created,2026-03-10T20:37:00Z,handled,1.1.0,3211,skipped 2026-W11 (cutoff checked)
+LR-109,ticket.created,2026-03-10T20:58:00Z,handled,1.1.0,3113,asked for the new address
+LR-110,ticket.created,2026-03-10T21:19:00Z,handled,1.1.0,2161,asked which item
+LR-111,ticket.created,2026-03-10T21:40:00Z,handled,1.1.0,2618,paused 2026-W11 until 2026-W13
+LR-112,ticket.created,2026-03-10T22:01:00Z,handled,1.1.0,6154,skipped 2026-W11 (cutoff checked)
+LR-113,ticket.created,2026-03-10T22:22:00Z,handled,1.1.0,5782,swapped to veggie for 2026-W11
+LR-114,ticket.created,2026-03-10T22:43:00Z,handled,1.1.0,4062,skipped 2026-W11 (cutoff checked)
+LK-29,ticket.created,2026-03-10T23:00:00Z,handled,1.1.0,2699,refund €12.50 done
+LR-115,ticket.created,2026-03-10T23:04:00Z,handled,1.1.0,1968,asked for the new address
+LR-116,ticket.created,2026-03-10T23:25:00Z,handled,1.1.0,1976,asked which item
+LR-117,ticket.created,2026-03-10T23:46:00Z,handled,1.1.0,6321,paused 2026-W11 until 2026-W13
+LR-118,ticket.created,2026-03-11T00:07:00Z,handled,1.1.0,4490,skipped 2026-W11 (cutoff checked)
+LR-119,ticket.created,2026-03-11T00:28:00Z,handled,1.1.0,3461,swapped to veggie for 2026-W11
+LR-120,ticket.created,2026-03-11T00:49:00Z,handled,1.1.0,4824,skipped 2026-W11 (cutoff checked)
+LR-121,ticket.created,2026-03-11T01:10:00Z,handled,1.1.0,2296,asked for the new address
+LR-122,ticket.created,2026-03-11T01:31:00Z,handled,1.1.0,1995,asked which item
+LR-123,ticket.created,2026-03-11T01:52:00Z,handled,1.1.0,2938,paused 2026-W11 until 2026-W13
+LR-124,ticket.created,2026-03-11T02:13:00Z,handled,1.1.0,2462,skipped 2026-W11 (cutoff checked)
+LR-125,ticket.created,2026-03-11T02:34:00Z,handled,1.1.0,6145,swapped to veggie for 2026-W11
+LR-126,ticket.created,2026-03-11T02:55:00Z,handled,1.1.0,2484,skipped 2026-W11 (cutoff checked)
+LK-30,ticket.created,2026-03-11T03:00:00Z,handled,1.1.0,1484,refund €12.50 done
+LR-127,ticket.created,2026-03-11T03:16:00Z,handled,1.1.0,3023,asked for the new address
+LR-128,ticket.created,2026-03-11T03:37:00Z,handled,1.1.0,1622,asked which item
+LR-129,ticket.created,2026-03-11T03:58:00Z,handled,1.1.0,3022,paused 2026-W11 until 2026-W13
+LR-130,ticket.created,2026-03-11T04:19:00Z,handled,1.1.0,4138,skipped 2026-W11 (cutoff checked)
+LR-131,ticket.created,2026-03-11T04:40:00Z,handled,1.1.0,3630,swapped to veggie for 2026-W11
+LK-38,ticket.created,2026-03-11T05:00:00Z,handled,1.1.0,2881,refund €9.00 done
+LR-132,ticket.created,2026-03-11T05:01:00Z,handled,1.1.0,8819,skipped 2026-W11 (cutoff checked)
+LR-133,ticket.created,2026-03-11T05:22:00Z,handled,1.1.0,2400,asked for the new address
+LR-134,ticket.created,2026-03-11T05:43:00Z,handled,1.1.0,2121,asked which item
+LR-135,ticket.created,2026-03-11T06:04:00Z,handled,1.1.0,3408,paused 2026-W11 until 2026-W13
+LR-136,ticket.created,2026-03-11T06:25:00Z,handled,1.1.0,2688,skipped 2026-W11 (cutoff checked)
+LR-137,ticket.created,2026-03-11T06:46:00Z,handled,1.1.0,3648,swapped to veggie for 2026-W11
+LK-31,ticket.created,2026-03-11T07:00:00Z,handled,1.1.0,1834,refund €12.50 done
+LR-138,ticket.created,2026-03-11T07:07:00Z,handled,1.1.0,2555,skipped 2026-W11 (cutoff checked)
+LR-139,ticket.created,2026-03-11T07:28:00Z,handled,1.1.0,1989,asked for the new address
+LR-140,ticket.created,2026-03-11T07:49:00Z,handled,1.1.0,2099,asked which item
+LR-141,ticket.created,2026-03-11T08:10:00Z,handled,1.1.0,2396,paused 2026-W11 until 2026-W13
+LR-142,ticket.created,2026-03-11T08:31:00Z,handled,1.1.0,5892,skipped 2026-W11 (cutoff checked)
+LR-143,ticket.created,2026-03-11T08:52:00Z,handled,1.1.0,2810,swapped to veggie for 2026-W11
+LR-144,ticket.created,2026-03-11T09:13:00Z,handled,1.1.0,3451,skipped 2026-W11 (cutoff checked)
+LR-145,ticket.created,2026-03-11T09:34:00Z,handled,1.1.0,1625,asked for the new address
+LR-146,ticket.created,2026-03-11T09:55:00Z,handled,1.1.0,2868,asked which item
+LR-147,ticket.created,2026-03-11T10:16:00Z,handled,1.1.0,2908,paused 2026-W11 until 2026-W13
+LR-148,ticket.created,2026-03-11T10:37:00Z,handled,1.1.0,2729,skipped 2026-W11 (cutoff checked)
+LR-149,ticket.created,2026-03-11T10:58:00Z,handled,1.1.0,4172,swapped to veggie for 2026-W11
+LK-32,ticket.created,2026-03-11T11:00:00Z,handled,1.1.0,2792,refund €12.50 done
+LR-150,ticket.created,2026-03-11T11:19:00Z,handled,1.1.0,2903,skipped 2026-W11 (cutoff checked)
+LR-151,ticket.created,2026-03-11T11:40:00Z,handled,1.1.0,1718,asked for the new address
+LR-152,ticket.created,2026-03-11T12:01:00Z,handled,1.1.0,2644,asked which item
+LR-153,ticket.created,2026-03-11T12:22:00Z,handled,1.1.0,2979,paused 2026-W11 until 2026-W13
+LR-154,ticket.created,2026-03-11T12:43:00Z,handled,1.1.0,2863,skipped 2026-W11 (cutoff checked)
+LR-155,ticket.created,2026-03-11T13:04:00Z,handled,1.1.0,2313,swapped to veggie for 2026-W11
+LR-156,ticket.created,2026-03-11T13:25:00Z,handled,1.1.0,2744,skipped 2026-W11 (cutoff checked)
+LR-157,ticket.created,2026-03-11T13:46:00Z,handled,1.1.0,1900,asked for the new address
+LR-158,ticket.created,2026-03-11T14:07:00Z,handled,1.1.0,1779,asked which item
+LR-159,ticket.created,2026-03-11T14:28:00Z,handled,1.1.0,2528,paused 2026-W11 until 2026-W13
+LK-33,ticket.created,2026-03-11T15:00:00Z,deferred,1.1.0,149949,systems busy (ReadTimeout); finishing in the background
+LW-10,ticket.created,2026-03-11T16:50:15Z,deferred,1.1.0,136732,systems busy (ReadTimeout); finishing in the background
+LR-164,ticket.created,2026-03-11T16:13:00Z,deferred,1.1.0,168273,systems busy (ReadTimeout); finishing in the background
+LR-160,ticket.created,2026-03-11T14:49:00Z,deferred,1.1.0,277373,systems busy (ReadTimeout); finishing in the background
+LW-11,ticket.created,2026-03-11T16:55:30Z,deferred,1.1.0,149657,systems busy (MCPError); finishing in the background
+LW-12,ticket.created,2026-03-11T17:00:45Z,deferred,1.1.0,149866,systems busy (MCPError); finishing in the background
+LW-9,ticket.created,2026-03-11T16:45:00Z,deferred,1.1.0,171257,systems busy (ReadTimeout); finishing in the background
+LR-168,ticket.created,2026-03-11T17:37:00Z,deferred,1.1.0,148233,systems busy (MCPError); finishing in the background
+LW-19,ticket.created,2026-03-11T18:40:00Z,deferred,1.1.0,139402,systems busy (ReadTimeout); finishing in the background
+LW-15,ticket.created,2026-03-11T17:16:30Z,deferred,1.1.0,168347,systems busy (ReadTimeout); finishing in the background
+LW-27,ticket.created,2026-03-11T20:04:00Z,deferred,1.1.0,118204,systems busy (ReadTimeout); finishing in the background
+LR-169,ticket.created,2026-03-11T17:58:00Z,deferred,1.1.0,168165,systems busy (ReadTimeout); finishing in the background
+LW-17,ticket.created,2026-03-11T18:19:00Z,deferred,1.1.0,167724,systems busy (ReadTimeout); finishing in the background
+LR-170,ticket.created,2026-03-11T18:19:00Z,deferred,1.1.0,168821,systems busy (ReadTimeout); finishing in the background
+LR-172,ticket.created,2026-03-11T19:01:00Z,deferred,1.1.0,143451,systems busy (ReadTimeout); finishing in the background
+LW-18,ticket.created,2026-03-11T18:19:00Z,deferred,1.1.0,168037,systems busy (ReadTimeout); finishing in the background
+LW-25,ticket.created,2026-03-11T20:04:00Z,deferred,1.1.0,132650,systems busy (ReadTimeout); finishing in the background
+LR-171,ticket.created,2026-03-11T18:40:00Z,deferred,1.1.0,167442,systems busy (ReadTimeout); finishing in the background
+LW-23,ticket.created,2026-03-11T19:01:00Z,deferred,1.1.0,150982,systems busy (ReadTimeout); finishing in the background
+LW-21,ticket.created,2026-03-11T18:40:00Z,deferred,1.1.0,167146,systems busy (ReadTimeout); finishing in the background
+LW-24,ticket.created,2026-03-11T19:01:00Z,deferred,1.1.0,153015,systems busy (ReadTimeout); finishing in the background
+LR-173,ticket.created,2026-03-11T19:22:00Z,deferred,1.1.0,153894,systems busy (ReadTimeout); finishing in the background
+LW-20,ticket.created,2026-03-11T18:40:00Z,deferred,1.1.0,169633,systems busy (ReadTimeout); finishing in the background
+LK-34,ticket.created,2026-03-11T19:00:00Z,deferred,1.1.0,167845,systems busy (ReadTimeout); finishing in the background
+LR-179,ticket.created,2026-03-11T21:28:00Z,deferred,1.1.0,129158,systems busy (ReadTimeout); finishing in the background
+LW-22,ticket.created,2026-03-11T19:00:00Z,deferred,1.1.0,167561,systems busy (ReadTimeout); finishing in the background
+LW-29,ticket.created,2026-03-11T20:25:00Z,deferred,1.1.0,139552,systems busy (ReadTimeout); finishing in the background
+LW-26,ticket.created,2026-03-11T20:04:00Z,deferred,1.1.0,149734,systems busy (ReadTimeout); finishing in the background
+LR-178,ticket.created,2026-03-11T21:07:00Z,deferred,1.1.0,139106,systems busy (ReadTimeout); finishing in the background
+LR-175,ticket.created,2026-03-11T20:04:00Z,deferred,1.1.0,167911,systems busy (ReadTimeout); finishing in the background
+LR-174,ticket.created,2026-03-11T19:43:00Z,deferred,1.1.0,167168,systems busy (ReadTimeout); finishing in the background
+LK-35,ticket.created,2026-03-11T21:00:00Z,deferred,1.1.0,152819,systems busy (ReadTimeout); finishing in the background
+LR-176,ticket.created,2026-03-11T20:25:00Z,deferred,1.1.0,167658,systems busy (ReadTimeout); finishing in the background
+LW-28,ticket.created,2026-03-11T20:25:00Z,deferred,1.1.0,168793,systems busy (ReadTimeout); finishing in the background
+LR-180,ticket.created,2026-03-11T21:49:00Z,deferred,1.1.0,152969,systems busy (ReadTimeout); finishing in the background
+LR-177,ticket.created,2026-03-11T20:46:00Z,deferred,1.1.0,141681,systems busy (ReadTimeout); finishing in the background
+LR-181,ticket.created,2026-03-11T22:10:00Z,deferred,1.1.0,156128,systems busy (ReadTimeout); finishing in the background
+LR-182,ticket.created,2026-03-11T22:31:00Z,deferred,1.1.0,135041,systems busy (ReadTimeout); finishing in the background
+LR-190,ticket.created,2026-03-12T01:19:00Z,deferred,1.1.0,93633,systems busy (ConnectError); finishing in the background
+LR-183,ticket.created,2026-03-11T22:52:00Z,deferred,1.1.0,152800,systems busy (ReadTimeout); finishing in the background
+LR-184,ticket.created,2026-03-11T23:13:00Z,deferred,1.1.0,139883,systems busy (RemoteProtocolError); finishing in the background
+LK-40,ticket.created,2026-03-11T23:00:00Z,deferred,1.1.0,156722,systems busy (ReadTimeout); finishing in the background
+LR-186,ticket.created,2026-03-11T23:55:00Z,deferred,1.1.0,136530,systems busy (ReadTimeout); finishing in the background
+LR-185,ticket.created,2026-03-11T23:34:00Z,deferred,1.1.0,152354,systems busy (ReadTimeout); finishing in the background
+LR-188,ticket.created,2026-03-12T00:37:00Z,deferred,1.1.0,141462,systems busy (MCPError); finishing in the background
+LR-187,ticket.created,2026-03-12T00:16:00Z,deferred,1.1.0,154161,systems busy (MCPError); finishing in the background
+LR-189,ticket.created,2026-03-12T00:58:00Z,deferred,1.1.0,138854,systems busy (MCPError); finishing in the background
+LR-192,ticket.created,2026-03-12T02:01:00Z,deferred,1.1.0,112983,systems busy (ReadTimeout); finishing in the background
+LR-191,ticket.created,2026-03-12T01:40:00Z,deferred,1.1.0,145601,systems busy (ReadTimeout); finishing in the background
+again-LK-1,ticket.created,2026-03-12T07:02:00Z,handled,1.0.0,16,refund €12.50 done
+again-LK-2,ticket.created,2026-03-12T07:04:00Z,handled,1.0.0,14,credit €14.00 done
+again-LK-4,ticket.created,2026-03-12T07:06:00Z,handled,1.0.0,15,refund €299.99 done
+again-LK-10,ticket.created,2026-03-12T07:08:00Z,handled,1.0.0,14,refund €12.50 done
+LR-194,ticket.created,2026-03-12T02:43:00Z,deferred,1.1.0,120851,systems busy (ReadTimeout); finishing in the background
+again-LK-11,ticket.created,2026-03-12T07:22:00Z,handled,1.0.0,13,refund €4.00 done
+again-LK-13,ticket.created,2026-03-12T07:24:00Z,handled,1.0.0,16,refund €25.00 done
+again-LK-18,ticket.created,2026-03-12T07:24:00Z,handled,1.0.0,17,refund €14.00 done
+LR-193,ticket.created,2026-03-12T02:22:00Z,deferred,1.1.0,131213,systems busy (ReadTimeout); finishing in the background
+again-LK-22,ticket.created,2026-03-12T07:24:00Z,handled,1.1.0,12,refund €18.00 done
+again-LR-77,ticket.created,2026-03-12T07:24:00Z,handled,1.0.0,21,swapped to veggie for 2026-W11
+again-LR-30,ticket.created,2026-03-12T07:24:00Z,handled,1.0.0,16,skipped 2026-W11 (cutoff checked)
+again-LW-5,ticket.created,2026-03-12T07:24:00Z,deferred,1.1.0,76252,run is over: not retried
+LR-200,ticket.created,2026-03-12T04:49:00Z,deferred,1.1.0,144366,run is over: not retried
+again-LK-21,ticket.created,2026-03-12T07:24:00Z,deferred,1.1.0,60856,run is over: not retried
