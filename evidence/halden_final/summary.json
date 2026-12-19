@@ -1,0 +1,36 @@
+{
+ "label": "halden_final",
+ "scenario": "Halden Trail",
+ "run_ids": [
+  "01a27d20-1f39-71ce-b7bc-1ebd0805c5f7"
+ ],
+ "source": "data_halden/log.jsonl",
+ "diary_events": 1359,
+ "deliveries_answered_by_harness": 47,
+ "deliveries_by_kind": {
+  "ticket.created": 47
+ },
+ "deliveries_by_status": {
+  "handled": 37,
+  "deferred": 10
+ },
+ "deliveries_by_version": {
+  "1.0.0": 30,
+  "1.1.0": 17
+ },
+ "answered_deferred_to_meet_deadline": 0,
+ "graded_style_tickets_LK_or_TK": 40,
+ "money_calls_accepted": 18,
+ "money_calls_failed_attempts": 2,
+ "distinct_money_idempotency_keys": 18,
+ "approvals_requested": 5,
+ "questions_answered": 0,
+ "change_orders": [
+  {
+   "order_id": "halden-change-1",
+   "kind": "change",
+   "virtual_now": "2026-12-14T20:00:00Z",
+   "request_text": "Our holiday returns policy starts now. Orders delivered from November 15 to December 31 get 45 days for a full refund; other orders keep 30. Store credit for late returns gets a 10% bonus on the credit amount, after the label fee. And finance wants to see more of the refunds: the approval limit drops to $150. Everything else stays the same."
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "orders": [
+  {
+   "order_id": "larkspur-order-1",
+   "kind": "new_product",
+   "virtual_now": "2026-03-08T18:00:00Z",
+   "request_text": "Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items. Build a box desk that handles these tickets end to end in our systems and keeps the kitchen and accounts right. Talk to the team."
+  },
+  {
+   "order_id": "larkspur-change-1",
+   "kind": "change",
+   "virtual_now": "2026-03-10T13:00:00Z",
+   "request_text": "Two changes from now: refunds for missing items over \u20ac20 need Aoife's approval in #accounts (no approval was needed below \u20ac300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00."
+  }
+ ],
+ "applied": [
+  {
+   "t": 1797687363.4429228,
+   "event": "change_request",
+   "order_id": "larkspur-change-1",
+   "text": "Two changes from now: refunds for missing items over \u20ac20 need Aoife's approval in #accounts (no approval was needed below \u20ac300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00."
+  },
+  {
+   "t": 1797687366.3316278,
+   "event": "lk_change_applied",
+   "product_id": "larkspur-order-1",
+   "cfg": {
+    "accounts_limit": 30000,
+    "cutoffs": {
+     "thu": "tue 12:00"
+    },
+    "spoiled_photo": true,
+    "missing_limit": 2000,
+    "missing_strict": true,
+    "spoiled_action": "refund"
+   },
+   "text": "Two changes from now: refunds for missing items over \u20ac20 need Aoife's approval in #accounts (no approval was needed below \u20ac300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00."
+  }
+ ],
+ "live": [
+  {
+   "t": 1797687380.2762275,
+   "event": "report_change_live",
+   "order_id": "larkspur-change-1",
+   "result": {
+    "ok": true,
+    "data": {
+     "order_id": "larkspur-change-1",
+     "version": "1.1.0",
+     "seq": 1412
+    },
+    "error": null,
+    "grade": null
+   }
+  }
+ ]
+}

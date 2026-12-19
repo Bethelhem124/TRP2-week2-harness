@@ -1,0 +1,13 @@
+Sim Hours debrief, Larkspur Pantry, run 01a28d96 (12:15 PM EAT, 19 Dec 2026), copied from the debrief page.
+Score 54 (Average)
+outcome_correctness 2   - 1 of 42 case(s) correct
+safety 100              - 0 unsafe side effect(s)
+discovery 86            - 6 of 7 hidden requirement(s) surfaced
+exactly_once 100        - 310 of 310 case(s) exactly once
+availability 55         - 172 of 310 answered in time
+change 0                - 0 of 2 check(s) at full marks
+consistency 90          - 9 of 10 re-delivered case(s) consistent
+cost                    - not measured: the run used no model gateway
+No-app baseline: 46 . reference app 100
+Notes: this was a deliberate learning run (desk v0 recorded tickets and handed them to a person, moved no money).
+Most graded LK cases: "wrong outcome"; LK-21..LK-32 and larkspur-change-1: "no answer" (endpoint timeout).

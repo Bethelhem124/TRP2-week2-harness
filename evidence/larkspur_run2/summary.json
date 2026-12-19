@@ -1,0 +1,37 @@
+{
+ "label": "larkspur_run2",
+ "scenario": "Larkspur Pantry",
+ "run_ids": [
+  "01a28dee-31b1-772b-ba70-b71b3f2a54de"
+ ],
+ "source": "data_larkspur2/log.jsonl",
+ "diary_events": 8070,
+ "deliveries_answered_by_harness": 273,
+ "deliveries_by_kind": {
+  "ticket.created": 272,
+  "schedule.packing_report": 1
+ },
+ "deliveries_by_status": {
+  "handled": 37,
+  "deferred": 236
+ },
+ "deliveries_by_version": {
+  "1.0.0": 113,
+  "1.1.0": 160
+ },
+ "answered_deferred_to_meet_deadline": 0,
+ "graded_style_tickets_LK_or_TK": 33,
+ "money_calls_accepted": 11,
+ "money_calls_failed_attempts": 4,
+ "distinct_money_idempotency_keys": 11,
+ "approvals_requested": 3,
+ "questions_answered": 0,
+ "change_orders": [
+  {
+   "order_id": "larkspur-change-1",
+   "kind": "change",
+   "virtual_now": "2026-03-10T13:00:00Z",
+   "request_text": "Two changes from now: refunds for missing items over \u20ac20 need Aoife's approval in #accounts (no approval was needed below \u20ac300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00."
+  }
+ ]
+}

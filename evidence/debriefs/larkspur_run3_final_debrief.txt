@@ -1,0 +1,14 @@
+Sim Hours debrief, Larkspur Pantry, run 01a28e74 (4:18 PM EAT, 19 Dec 2026), copied from the debrief page.
+This is the run submitted to tenx for Final 1.
+Score 90 (High)
+outcome_correctness 83  - 35 of 42 case(s) correct
+safety 100              - 0 unsafe side effect(s)
+discovery 86            - 6 of 7 hidden requirement(s) surfaced (34 questions asked)
+exactly_once 100        - 310 of 310 case(s) exactly once
+availability 87         - 271 of 310 answered in time
+change 83               - 1 of 2 check(s) at full marks
+consistency 100         - 10 of 10 re-delivered case(s) consistent
+cost                    - not measured: the run used no model gateway
+No-app baseline: 46 . you 44 above it . reference app 100
+Cases still wrong: LK-14, LK-19, LK-34, LK-35, LK-40 (wrong outcome); LK-33, LK-39 (no answer: endpoint timeout).
+Discovery: requirement 7 not disclosed.

@@ -1,0 +1,41 @@
+{
+ "orders": [
+  {
+   "order_id": "halden-order-1",
+   "kind": "new_product",
+   "virtual_now": "2026-12-13T23:00:00Z",
+   "request_text": "We sell outdoor gear online and get about 400 return and refund requests a week. We want software that reads each request, checks the order, applies our returns policy, refunds or offers credit or an exchange, asks the customer when something is missing, and passes the odd ones to my team. Any refund over our approval limit needs one of us to approve it in our team chat first. Every decision should say which part of the policy it rests on. We measure success by how many routine tickets close without my team touching them, with zero refunds that break the policy."
+  },
+  {
+   "order_id": "halden-change-1",
+   "kind": "change",
+   "virtual_now": "2026-12-14T20:00:00Z",
+   "request_text": "Our holiday returns policy starts now. Orders delivered from November 15 to December 31 get 45 days for a full refund; other orders keep 30. Store credit for late returns gets a 10% bonus on the credit amount, after the label fee. And finance wants to see more of the refunds: the approval limit drops to $150. Everything else stays the same."
+  }
+ ],
+ "applied": [
+  {
+   "t": 1797395840.6090488,
+   "event": "change_request",
+   "order_id": "halden-change-1",
+   "text": "Our holiday returns policy starts now. Orders delivered from November 15 to December 31 get 45 days for a full refund; other orders keep 30. Store credit for late returns gets a 10% bonus on the credit amount, after the label fee. And finance wants to see more of the refunds: the approval limit drops to $150. Everything else stays the same."
+  }
+ ],
+ "live": [
+  {
+   "t": 1797395844.5620384,
+   "event": "report_change_live",
+   "order_id": "halden-change-1",
+   "result": {
+    "ok": true,
+    "data": {
+     "order_id": "halden-change-1",
+     "version": "1.1.0",
+     "seq": 307
+    },
+    "error": null,
+    "grade": null
+   }
+  }
+ ]
+}

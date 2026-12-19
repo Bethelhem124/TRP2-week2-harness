@@ -1,0 +1,29 @@
+{
+ "label": "larkspur_run1",
+ "scenario": "Larkspur Pantry",
+ "run_ids": [
+  "01a28d96-2ac3-73f1-bdfa-8c8aea660ef0"
+ ],
+ "source": "data_larkspur1/log.jsonl",
+ "diary_events": 2480,
+ "deliveries_answered_by_harness": 192,
+ "deliveries_by_kind": {
+  "ticket.created": 191,
+  "schedule.packing_report": 1
+ },
+ "deliveries_by_status": {
+  "handled": 189,
+  "deferred": 3
+ },
+ "deliveries_by_version": {
+  "1.0.0": 192
+ },
+ "answered_deferred_to_meet_deadline": 0,
+ "graded_style_tickets_LK_or_TK": 27,
+ "money_calls_accepted": 0,
+ "money_calls_failed_attempts": 0,
+ "distinct_money_idempotency_keys": 0,
+ "approvals_requested": 0,
+ "questions_answered": 0,
+ "change_orders": []
+}

@@ -1,0 +1,19 @@
+t,tool,ok,attempt,order_id,amount_cents,channel,idempotency_key,result_or_error
+1797677645.3346868,payments_refund,True,1,LKO-1,1250,,larkspur-order-1:LKO-1:refund,"{""ok"": true, ""refund_id"": ""rf_1"", ""status"": ""pending""}"
+1797678075.369502,payments_refund,True,1,LKO-18,1400,,larkspur-order-1:LKO-18:refund,"{""ok"": true, ""refund_id"": ""rf_2"", ""status"": ""pending""}"
+1797678075.7227986,payments_refund,True,1,LKO-13,2500,,larkspur-order-1:LKO-13:refund,"{""ok"": true, ""refund_id"": ""rf_3"", ""status"": ""pending""}"
+1797678076.9034576,teamchat_request_approval,True,1,LK-6 / LKO-6,1900,office-orders,larkspur-order-1:LKO-6:refund:approval-office-orders,"{""approval_id"": ""ap_1"", ""ok"": true, ""status"": ""pending""}"
+1797678077.2252567,payments_issue_credit,True,1,LKO-2,1400,,larkspur-order-1:LKO-2:credit,"{""credit_id"": ""cr_4"", ""ok"": true}"
+1797678078.7298586,payments_issue_credit,True,1,LKO-17,250,,larkspur-order-1:LKO-17:credit,"{""credit_id"": ""cr_5"", ""ok"": true}"
+1797678078.7471614,teamchat_request_approval,True,1,LK-5 / LKO-5,30001,office-orders,larkspur-order-1:LKO-5:refund:approval-office-orders,"{""approval_id"": ""ap_2"", ""ok"": true, ""status"": ""pending""}"
+1797678083.2494338,payments_refund,True,1,LKO-4,29999,,larkspur-order-1:LKO-4:refund,"{""ok"": true, ""refund_id"": ""rf_6"", ""status"": ""pending""}"
+1797678120.0227976,payments_refund,True,1,LKO-6,1900,,larkspur-order-1:LKO-6:refund,"{""ok"": true, ""refund_id"": ""rf_7"", ""status"": ""pending""}"
+1797678140.02007,teamchat_request_approval,True,1,LK-5 / LKO-5,30001,accounts,larkspur-order-1:LKO-5:refund:approval-accounts,"{""approval_id"": ""ap_3"", ""ok"": true, ""status"": ""pending""}"
+1797678183.8233283,payments_refund,True,1,LKO-20,800,,larkspur-order-1:LKO-20:refund,"{""ok"": true, ""refund_id"": ""rf_8"", ""status"": ""pending""}"
+1797678312.5911572,payments_refund,False,1,LKO-5,30001,,larkspur-order-1:LKO-5:refund,ReadTimeout('')
+1797678344.2075648,payments_refund,False,2,LKO-5,30001,,larkspur-order-1:LKO-5:refund,ReadTimeout('')
+1797678377.1837997,payments_refund,False,3,LKO-5,30001,,larkspur-order-1:LKO-5:refund,ReadTimeout('')
+1797678411.3664489,payments_refund,False,4,LKO-5,30001,,larkspur-order-1:LKO-5:refund,ReadTimeout('')
+1797678439.9384906,payments_refund,True,1,LKO-5,30001,,larkspur-order-1:LKO-5:refund,"{""ok"": true, ""refund_id"": ""rf_9"", ""status"": ""pending""}"
+1797678449.4058409,payments_refund,True,1,LKO-26,1250,,larkspur-order-1:LKO-26:refund,"{""ok"": true, ""refund_id"": ""rf_10"", ""status"": ""pending""}"
+1797678449.415135,payments_issue_credit,True,1,LKO-36,900,,larkspur-order-1:LKO-36:credit,"{""credit_id"": ""cr_11"", ""ok"": true}"

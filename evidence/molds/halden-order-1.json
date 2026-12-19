@@ -1,0 +1,15 @@
+{
+ "product_id": "halden-order-1",
+ "client": "Halden Trail",
+ "request": "We sell outdoor gear online and get about 400 return and refund requests a week. We want software that reads each request, checks the order, applies our returns policy, refunds or offers credit or an exchange, asks the customer when something is missing, and passes the odd ones to my team. Any refund over our approval limit needs one of us to approve it in our team chat first. Every decision should say which part of the policy it rests on. We measure success by how many routine tickets close without my team touching them, with zero refunds that break the policy.",
+ "policy_file": "policy_v1",
+ "rules": "R1-R12 (policy page v1, confirmed by Ivy, Tomas, Rosa)",
+ "defaults": [
+  {
+   "decision": "one returned line per ticket",
+   "default": true,
+   "reason": "every worked example returns one line"
+  }
+ ],
+ "conversation": "conversations/halden-order-1.jsonl"
+}

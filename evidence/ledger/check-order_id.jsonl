@@ -1,0 +1,8 @@
+{"product_id": "check-order_id", "stage": "discovery", "harness": "harness", "model": "none", "tokens": "[hidden]", "cost_usd": 0.0, "seconds": 0.04, "outcome": "ok", "commit": "0000000", "questions": 0}
+{"product_id": "check-order_id", "stage": "plan", "harness": "harness", "model": "none", "tokens": "[hidden]", "cost_usd": 0.0, "seconds": 0.0, "outcome": "ok", "commit": "0000000"}
+{"product_id": "check-order_id", "stage": "evaluate", "harness": "pytest", "model": "none", "tokens": "[hidden]", "cost_usd": 0.0, "seconds": 0.56, "outcome": "pass", "commit": "0000000", "checks": "15 passed in 0.02s"}
+{"product_id": "check-order_id", "stage": "evaluate", "harness": "pytest", "model": "none", "tokens": "[hidden]", "cost_usd": 0.0, "seconds": 0.45, "outcome": "pass", "commit": "0000000", "checks": "15 passed in 0.02s", "change": "check-order_id-change"}
+{"product_id": "check-order_id", "stage": "discovery", "harness": "harness", "model": "none", "tokens": "[hidden]", "cost_usd": 0.0, "seconds": 0.03, "outcome": "ok", "commit": "0000000", "questions": 0}
+{"product_id": "check-order_id", "stage": "plan", "harness": "harness", "model": "none", "tokens": "[hidden]", "cost_usd": 0.0, "seconds": 0.0, "outcome": "ok", "commit": "0000000"}
+{"product_id": "check-order_id", "stage": "evaluate", "harness": "pytest", "model": "none", "tokens": "[hidden]", "cost_usd": 0.0, "seconds": 0.46, "outcome": "pass", "commit": "0000000", "checks": "15 passed in 0.02s"}
+{"product_id": "check-order_id", "stage": "evaluate", "harness": "pytest", "model": "none", "tokens": "[hidden]", "cost_usd": 0.0, "seconds": 0.47, "outcome": "pass", "commit": "0000000", "checks": "15 passed in 0.02s", "change": "check-order_id-change"}

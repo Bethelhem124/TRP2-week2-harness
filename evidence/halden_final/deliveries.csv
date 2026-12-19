@@ -1,0 +1,48 @@
+request_id,kind,virtual_now,status,served_by_version,ms,summary
+TK-131,ticket.created,2026-12-14T13:10:00Z,handled,1.0.0,3018,"refund $16.00 (R1, R5)"
+TK-101,ticket.created,2026-12-14T13:20:00Z,handled,1.0.0,1473,"refund $172.00 (R1, R5)"
+TK-102,ticket.created,2026-12-14T13:40:00Z,deferred,1.0.0,2065,"approval ap_1 requested for refund $412.00 (R1, R5, R10)"
+TK-103,ticket.created,2026-12-14T14:00:00Z,handled,1.0.0,2987,"offered $152.00 credit or exchange (R2, R5)"
+TK-104,ticket.created,2026-12-14T14:30:00Z,handled,1.0.0,2280,"replacement + free label (R3, R5)"
+TK-132,ticket.created,2026-12-14T14:50:00Z,handled,1.0.0,2065,"refund $37.00 (R1, R5)"
+TK-105,ticket.created,2026-12-14T15:00:00Z,handled,1.0.0,1362,declined (R4)
+TK-106,ticket.created,2026-12-14T15:20:00Z,deferred,1.0.0,932,could not finish yet: MCPError
+TK-107,ticket.created,2026-12-14T15:40:00Z,deferred,1.0.0,1518,could not finish yet: MCPError
+TK-118,ticket.created,2026-12-14T15:50:00Z,handled,1.0.0,2411,"refund $162.00 (R1, R7, R5)"
+TK-108,ticket.created,2026-12-14T16:00:00Z,handled,1.0.0,1516,handed to a person (R11): injury or safety incident
+TK-133,ticket.created,2026-12-14T16:15:00Z,handled,1.0.0,2013,declined (R4)
+TK-109,ticket.created,2026-12-14T16:30:00Z,handled,1.0.0,2370,"refund $43.43 (R1, R12, R5)"
+TK-119,ticket.created,2026-12-14T16:45:00Z,handled,1.0.0,2424,"refund $100.00 (R1, R5)"
+TK-110,ticket.created,2026-12-14T17:00:00Z,handled,1.0.0,2615,handed to a person (R11): 4 returns in 90 days
+TK-134,ticket.created,2026-12-14T17:15:00Z,handled,1.0.0,1631,"offered $57.00 credit or exchange (R2, R5)"
+TK-111,ticket.created,2026-12-14T17:30:00Z,handled,1.0.0,2404,"refund $250.00 (R1, R5)"
+TK-112,ticket.created,2026-12-14T18:00:00Z,handled,1.0.0,2287,"refund $56.00 (R1, R5)"
+TK-113,ticket.created,2026-12-14T18:20:00Z,handled,1.0.0,1877,"offered $67.00 credit or exchange (R2, R5)"
+TK-114,ticket.created,2026-12-14T18:40:00Z,handled,1.0.0,2058,declined (R2)
+TK-115,ticket.created,2026-12-14T19:00:00Z,handled,1.0.0,2206,"replacement + free label (R3, R5)"
+TK-116,ticket.created,2026-12-14T19:20:00Z,handled,1.0.0,2063,handed to a person (R11): open payment dispute
+TK-117,ticket.created,2026-12-14T19:30:00Z,handled,1.0.0,1489,"offered $37.00 credit or exchange (R2, R5)"
+TK-135,ticket.created,2026-12-14T19:45:00Z,handled,1.0.0,2108,"refund $122.00 (R1, R5)"
+TK-120,ticket.created,2026-12-14T21:00:00Z,deferred,1.1.0,40617,"approval ap_2 requested for refund $172.00 (R1, R5, R10)"
+TK-121,ticket.created,2026-12-14T21:30:00Z,handled,1.1.0,40456,"offered $167.20 credit or exchange (R2, R5)"
+TK-136,ticket.created,2026-12-14T22:00:00Z,handled,1.1.0,1691,"refund $77.00 (R1, R5)"
+TK-137,ticket.created,2026-12-15T13:20:00Z,handled,1.1.0,3677,"refund $24.00 (R1, R5)"
+TK-122,ticket.created,2026-12-15T14:00:00Z,handled,1.1.0,18248,"offered $112.20 credit or exchange (R2, R5)"
+TK-123,ticket.created,2026-12-15T14:30:00Z,handled,1.1.0,1982,"refund $112.00 (R1, R5)"
+TK-124,ticket.created,2026-12-15T15:00:00Z,deferred,1.1.0,1982,"approval ap_3 requested for refund $240.00 (R1, R5, R10)"
+TK-125,ticket.created,2026-12-15T15:30:00Z,deferred,1.1.0,3113,"approval ap_4 requested for refund $752.00 (R1, R5, R10)"
+TK-126,ticket.created,2026-12-15T16:00:00Z,deferred,1.1.0,1073,could not finish yet: MCPError
+TK-127,ticket.created,2026-12-15T16:30:00Z,handled,1.1.0,2963,"replacement + free label (R3, R5)"
+TK-128,ticket.created,2026-12-15T17:00:00Z,handled,1.1.0,2120,"refund $150.00 (R1, R5)"
+TK-129,ticket.created,2026-12-15T18:00:00Z,handled,1.1.0,1680,handed to a person (R11): legal threat
+TK-130,ticket.created,2026-12-15T18:30:00Z,handled,1.1.0,2177,"replacement + free label (R3, R5)"
+TK-138,ticket.created,2026-12-15T19:00:00Z,handled,1.1.0,3099,declined (R2)
+TK-139,ticket.created,2026-12-15T20:00:00Z,deferred,1.1.0,1886,"approval ap_5 requested for refund $252.00 (R1, R5, R10)"
+TK-140,ticket.created,2026-12-15T21:00:00Z,handled,1.1.0,2190,"refund $4.00 (R1, R5)"
+again-TK-101,ticket.created,2026-12-16T01:02:00Z,handled,1.0.0,38,"refund $172.00 (R1, R5)"
+again-TK-102,ticket.created,2026-12-16T01:04:00Z,deferred,1.0.0,39,"approval ap_1 requested for refund $412.00 (R1, R5, R10)"
+again-TK-103,ticket.created,2026-12-16T01:06:00Z,handled,1.0.0,36,"offered $152.00 credit or exchange (R2, R5)"
+again-TK-105,ticket.created,2026-12-16T01:08:00Z,handled,1.0.0,37,declined (R4)
+again-TK-109,ticket.created,2026-12-16T01:10:00Z,handled,1.0.0,33,"refund $43.43 (R1, R12, R5)"
+again-TK-117,ticket.created,2026-12-16T01:12:00Z,handled,1.0.0,27,"offered $37.00 credit or exchange (R2, R5)"
+again-TK-124,ticket.created,2026-12-16T01:14:00Z,deferred,1.1.0,34,"approval ap_3 requested for refund $240.00 (R1, R5, R10)"
